@@ -20,8 +20,9 @@ env:
   - variable: ASSISTANT_RATE_PER_DAY
     value: "60"
     availability: [RUNTIME]
+  # El balanceador de Google añade "<cliente>, <balanceador>" a X-Forwarded-For.
   - variable: ASSISTANT_TRUSTED_PROXY_HOPS
-    value: "1"
+    value: "2"
     availability: [RUNTIME]
   # Secreto en Cloud Secret Manager: firebase apphosting:secrets:set gemini-api-key
   # Descomenta cuando el secreto exista:

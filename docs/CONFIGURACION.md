@@ -12,7 +12,7 @@ No se ha desplegado nada públicamente. Esta guía deja todo listo para cuando l
 | `GEMINI_MODEL` | runtime | Por defecto `gemini-2.5-flash` |
 | `ASSISTANT_RATE_PER_MINUTE` | runtime | Por defecto 6 |
 | `ASSISTANT_RATE_PER_DAY` | runtime | Por defecto 60 |
-| `ASSISTANT_TRUSTED_PROXY_HOPS` | runtime | Proxies de confianza que agregan IP a `X-Forwarded-For` (por defecto 1). El límite usa la IP que agrega el último proxy de confianza, nunca la que manda el cliente |
+| `ASSISTANT_TRUSTED_PROXY_HOPS` | runtime | Proxies de confianza que agregan IP a `X-Forwarded-For` (por defecto 1; `apphosting.yaml` usa 2 porque el balanceador de Google añade `<cliente>, <balanceador>`). Si todos reciben 429 a la vez, revisa este valor. El límite usa la IP que agrega el último proxy de confianza, nunca la que manda el cliente |
 
 Local: copiar `.env.example` a `.env.local` (ignorado por git).
 
