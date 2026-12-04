@@ -47,25 +47,32 @@ Reglas estrictas:
 
 const STOP = new Set("de la el en y a los las un una que para por con del mi me se es al lo como mas más qué que cual cuál hay si sobre tu yo o".split(" "));
 
+const SHORT = new Set(["ia", "ai", "ml", "go", "ux", "ui"]);
+
 function tokens(t: string) {
   return t
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .split(/[^a-z0-9]+/)
-    .filter((w) => w.length > 2 && !STOP.has(w));
+    .filter((w) => (w.length > 2 || SHORT.has(w)) && !STOP.has(w));
 }
 
 /** Demo mode: deterministic keyword retrieval over the knowledge base, no generative AI. */
 export function demoAnswer(question: string, knowledge: string) {
   const q = tokens(question);
-  const scored = knowledge
+  const lines = knowledge
     .split("\n")
     .filter((l) => l.trim() && !/^[A-Z ]+:$/.test(l.trim()))
-    .map((line) => {
-      const lt = tokens(line);
-      const hits = q.reduce((acc, w) => acc + (lt.some((x) => x.startsWith(w) || w.startsWith(x)) ? 1 : 0), 0);
-      return { line, score: hits ? hits + (line.startsWith("Sesión") ? 0.5 : 0) : 0 };
+    .map((line) => ({ line, lt: tokens(line) }));
+  const matches = (lt: string[], w: string) =>
+    lt.some((x) => x === w || (w.length > 2 && x.length > 2 && (x.startsWith(w) || w.startsWith(x))));
+  // Rare terms weigh more, so labels repeated on every session line ("Hora", "Temas") don't crowd out specific answers.
+  const weight = new Map(q.map((w) => [w, 1 / Math.max(1, lines.filter((l) => matches(l.lt, w)).length)]));
+  const scored = lines
+    .map(({ line, lt }) => {
+      const score = q.reduce((acc, w) => acc + (matches(lt, w) ? weight.get(w)! : 0), 0);
+      return { line, score: score ? score + (line.startsWith("Sesión") ? 0.01 : 0) : 0 };
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
