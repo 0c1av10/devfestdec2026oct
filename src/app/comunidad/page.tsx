@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { getContent } from "@/lib/content";
 import { PageHead } from "@/components/PageHead";
 import { GdgLogo } from "@/components/GdgLogo";
 import { Pending } from "@/components/Pending";
 
-export const metadata: Metadata = {
-  title: "Comunidad",
-  description: "GDG Caracas: la comunidad de desarrolladores de Google en Caracas, Venezuela.",
-  alternates: { canonical: "/comunidad" },
-};
+export const metadata: Metadata = pageMetadata("/comunidad", "Comunidad", "GDG Caracas: la comunidad de desarrolladores de Google en Caracas, Venezuela.");
 
 export default async function ComunidadPage() {
   const { community } = await getContent();

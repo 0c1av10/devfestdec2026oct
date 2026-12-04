@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { PageHead } from "@/components/PageHead";
 import { Assistant } from "@/components/Assistant";
 
-export const metadata: Metadata = {
-  title: "DevFest AI",
-  description: "Pregunta por la agenda, los speakers y la sede, o arma tu itinerario de DevFest Caracas 2026.",
-  alternates: { canonical: "/asistente" },
-};
+export const metadata: Metadata = pageMetadata("/asistente", "DevFest AI", "Pregunta por la agenda, los speakers y la sede, o arma tu itinerario de DevFest Caracas 2026.");
 
 export default function AsistentePage() {
   return (

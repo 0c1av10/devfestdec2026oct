@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import { getContent } from "@/lib/content";
 import { PageHead } from "@/components/PageHead";
 import { MapEmbed } from "@/components/MapEmbed";
 import { Pending } from "@/components/Pending";
 
-export const metadata: Metadata = {
-  title: "Sede",
-  description: "Auditorio Dr. Manuel Bemporad, Escuela de Computación, Facultad de Ciencias, UCV, Caracas.",
-  alternates: { canonical: "/sede" },
-};
+export const metadata: Metadata = pageMetadata("/sede", "Sede", "Auditorio Dr. Manuel Bemporad, Escuela de Computación, Facultad de Ciencias, UCV, Caracas.");
 
 export default async function SedePage() {
   const { venue } = await getContent();

@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { getContent } from "@/lib/content";
 import { formatTime } from "@/lib/time";
 import { AgendaExplorer } from "@/components/AgendaExplorer";
 import { PageHead } from "@/components/PageHead";
 
-export const metadata: Metadata = {
-  title: "Agenda",
-  description: "Charlas técnicas y workshops de DevFest Caracas 2026: IA, Gemini, Google Cloud, Flutter, MCP y más.",
-  alternates: { canonical: "/agenda" },
-};
+export const metadata: Metadata = pageMetadata("/agenda", "Agenda", "Charlas técnicas y workshops de DevFest Caracas 2026: IA, Gemini, Google Cloud, Flutter, MCP y más.");
 
 export default async function AgendaPage() {
   const c = await getContent();

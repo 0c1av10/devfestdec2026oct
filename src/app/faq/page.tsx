@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { getContent } from "@/lib/content";
 import { PageHead } from "@/components/PageHead";
 
-export const metadata: Metadata = {
-  title: "Preguntas frecuentes",
-  description: "Registro, costo, horario, sede y qué llevar a DevFest Caracas 2026.",
-  alternates: { canonical: "/faq" },
-};
+export const metadata: Metadata = pageMetadata("/faq", "Preguntas frecuentes", "Registro, costo, horario, sede y qué llevar a DevFest Caracas 2026.");
 
 export default async function FaqPage() {
   const { faq } = await getContent();

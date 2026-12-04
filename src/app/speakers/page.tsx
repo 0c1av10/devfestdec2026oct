@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { getContent, sessionsBySpeaker } from "@/lib/content";
 import { PageHead } from "@/components/PageHead";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { Pending } from "@/components/Pending";
 
-export const metadata: Metadata = {
-  title: "Speakers",
-  description: "Conoce a quienes dictan las charlas y workshops de DevFest Caracas 2026.",
-  alternates: { canonical: "/speakers" },
-};
+export const metadata: Metadata = pageMetadata("/speakers", "Speakers", "Conoce a quienes dictan las charlas y workshops de DevFest Caracas 2026.");
 
 export default async function SpeakersPage() {
   const c = await getContent();
