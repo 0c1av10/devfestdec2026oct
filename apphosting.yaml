@@ -20,6 +20,9 @@ env:
   - variable: ASSISTANT_RATE_PER_DAY
     value: "60"
     availability: [RUNTIME]
+  - variable: ASSISTANT_TRUSTED_PROXY_HOPS
+    value: "1"
+    availability: [RUNTIME]
   # Secreto en Cloud Secret Manager: firebase apphosting:secrets:set gemini-api-key
   # Descomenta cuando el secreto exista:
   # - variable: GEMINI_API_KEY
