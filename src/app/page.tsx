@@ -11,6 +11,7 @@ export default async function Home() {
   const c = await getContent();
   const { event, venue } = c;
   const featured = c.speakers.slice(0, 4);
+  const venuePhoto = venue.photos[1] ?? venue.photos[0];
 
   return (
     <>
@@ -131,9 +132,11 @@ export default async function Home() {
               Cómo llegar
             </Link>
           </div>
-          <div className="relative aspect-square border-t-2 border-ink md:border-t-0 md:border-l-2">
-            <Image src={venue.photos[1].src} alt={venue.photos[1].alt} fill sizes="(min-width: 768px) 416px, 100vw" className="object-cover" />
-          </div>
+          {venuePhoto && (
+            <div className="relative aspect-square border-t-2 border-ink md:border-t-0 md:border-l-2">
+              <Image src={venuePhoto.src} alt={venuePhoto.alt} fill sizes="(min-width: 768px) 416px, 100vw" className="object-cover" />
+            </div>
+          )}
         </div>
       </section>
     </>
