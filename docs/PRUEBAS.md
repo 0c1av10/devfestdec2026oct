@@ -32,6 +32,9 @@ Inicio (móvil): LCP 2.5 s, CLS 0, TBT 60 ms.
 | `GET /api/assistant` sin clave | `{"mode":"demo"}` |
 | "¿Qué workshops hay?" (demo) | Devuelve las 3 sesiones con formato workshop |
 | 7 solicitudes seguidas desde una IP | 6 × 200, 7.ª → 429 con `Retry-After` |
+| Cambiar la IP izquierda de `X-Forwarded-For` en cada solicitud | Sigue en 429 a la 7.ª (usa la IP del proxy) |
+| Cuerpo de 20 kB (con y sin `Content-Length`) | 413 |
+| "IA" (demo) | Devuelve sesiones con tema IA |
 | Mensajes vacíos | 400 |
 
 No se probó con Gemini real: no hay `GEMINI_API_KEY` en este entorno.
