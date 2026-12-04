@@ -14,8 +14,32 @@ interface Msg {
   text: string;
 }
 
+const MAX_BODY_BYTES = 16_000;
+const PROXY_HOPS = Math.max(1, Number(process.env.ASSISTANT_TRUSTED_PROXY_HOPS ?? 1));
+
+/** Client IP as appended by the trusted proxy chain; left-most X-Forwarded-For entries are client-controlled. */
 function clientKey(req: Request) {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "anon";
+  const chain = (req.headers.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  return chain.at(-PROXY_HOPS) ?? chain[0] ?? req.headers.get("x-real-ip") ?? "anon";
+}
+
+async function readCapped(req: Request, max: number): Promise<string | null> {
+  if (Number(req.headers.get("content-length") ?? 0) > max) return null;
+  const reader = req.body?.getReader();
+  if (!reader) return "";
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 export function GET() {
@@ -33,9 +57,14 @@ export async function POST(req: Request) {
     );
   }
 
+  const raw = await readCapped(req, MAX_BODY_BYTES);
+  if (raw === null) {
+    return NextResponse.json({ error: "La solicitud es demasiado grande." }, { status: 413 });
+  }
+
   let messages: Msg[];
   try {
-    const body = await req.json();
+    const body = JSON.parse(raw);
     messages = (Array.isArray(body?.messages) ? body.messages : [])
       .filter((m: Msg) => (m?.role === "user" || m?.role === "model") && typeof m.text === "string")
       .slice(-MAX_TURNS)
