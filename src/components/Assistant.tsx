@@ -111,7 +111,7 @@ export function Assistant() {
           maxLength={500}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Escribe tu pregunta…"
-          className="min-h-12 min-w-0 flex-1 rounded-full border-2 border-ink bg-paper px-4"
+          className="min-h-12 min-w-0 flex-1 rounded-full border-2 border-ink bg-paper px-4 placeholder:text-muted"
           autoComplete="off"
         />
         <button type="submit" className="btn btn-primary shrink-0 !px-5" disabled={busy || !input.trim()}>
