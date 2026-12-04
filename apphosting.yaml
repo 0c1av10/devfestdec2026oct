@@ -1,0 +1,27 @@
+# Firebase App Hosting: configuración por defecto (producción).
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+runConfig:
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://devfest.gdgcaracas.org # por confirmar: dominio oficial
+    availability: [BUILD, RUNTIME]
+  - variable: GEMINI_MODEL
+    value: gemini-2.5-flash
+    availability: [RUNTIME]
+  - variable: ASSISTANT_RATE_PER_MINUTE
+    value: "6"
+    availability: [RUNTIME]
+  - variable: ASSISTANT_RATE_PER_DAY
+    value: "60"
+    availability: [RUNTIME]
+  # Secreto en Cloud Secret Manager: firebase apphosting:secrets:set gemini-api-key
+  # Descomenta cuando el secreto exista:
+  # - variable: GEMINI_API_KEY
+  #   secret: gemini-api-key
+  #   availability: [RUNTIME]

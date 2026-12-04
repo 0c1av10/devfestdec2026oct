@@ -1,0 +1,18 @@
+{
+  "name": "Auditorio Dr. Manuel Bemporad",
+  "building": "Escuela de Computación, Facultad de Ciencias",
+  "institution": "Universidad Central de Venezuela (UCV)",
+  "address": "Paseo Los Ilustres, Caracas 1040, Distrito Capital, Venezuela",
+  "mapsQuery": "Escuela de Computación, Facultad de Ciencias, UCV, Paseo Los Ilustres, Caracas",
+  "notes": [
+    "Charlas y workshops se realizan en el mismo auditorio.",
+    "Para los workshops se recomienda traer tu propia laptop.",
+    "Los cupos presenciales son limitados; regístrate con anticipación."
+  ],
+  "access": null,
+  "photos": [
+    { "src": "/venue/1-calder.webp", "alt": "Techo del auditorio con las nubes acústicas iluminadas en tono violeta, con la marca DevFest Caracas 2026" },
+    { "src": "/venue/2-plaza.webp", "alt": "Plaza de la UCV con el cerro El Ávila al fondo y el aviso: viernes 11 de diciembre, Escuela de Computación, UCV" },
+    { "src": "/venue/3-escuela.webp", "alt": "Entrada de la Escuela de Computación de la UCV con la marca DevFest Caracas" }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "status": "preliminar",
+  "note": "Orden preliminar publicado por la organización. Las horas exactas y algunas duraciones están por confirmar.",
+  "blocks": [
+    { "start": "09:00", "end": "10:00", "label": "Apertura y sesión técnica" },
+    { "start": "10:00", "end": "12:00", "label": "Sesiones técnicas" },
+    { "start": "12:00", "end": "13:00", "label": "Pausa de almuerzo" },
+    { "start": "13:00", "end": "15:00", "label": "Workshop práctico" },
+    { "start": "15:00", "end": "16:00", "label": "Sesión técnica y cierre" }
+  ],
+  "sessions": [
+    {
+      "id": "tpus",
+      "order": 1,
+      "title": "TPUs",
+      "speakerIds": ["yaskelly-yedra"],
+      "format": "charla",
+      "start": "09:00",
+      "durationMinutes": 45,
+      "topics": ["IA", "Cloud"]
+    },
+    {
+      "id": "flutter-multiplataforma",
+      "order": 2,
+      "title": "Crea una aplicación multiplataforma con Flutter y un servidor",
+      "speakerIds": ["paulo-riveiro"],
+      "format": "workshop",
+      "start": null,
+      "durationMinutes": 50,
+      "topics": ["Mobile", "Backend"]
+    },
+    {
+      "id": "gemma-4",
+      "order": 3,
+      "title": "Domina Gemma 4: guía práctica para desarrolladores",
+      "speakerIds": ["david-jaimes"],
+      "format": "workshop",
+      "start": null,
+      "durationMinutes": null,
+      "topics": ["IA"]
+    },
+    {
+      "id": "cerebro-antigravity",
+      "order": 4,
+      "title": "Un cerebro para todo el equipo: memoria compartida para programar con IA en Google Antigravity",
+      "speakerIds": ["anthony-pena"],
+      "format": "charla",
+      "start": null,
+      "durationMinutes": null,
+      "topics": ["IA", "Herramientas"]
+    },
+    {
+      "id": "backend-malla",
+      "order": 5,
+      "title": "El backend detrás de malla.lat: pagos, conciliación bancaria y seguridad en Go",
+      "speakerIds": ["santiago-ramirez"],
+      "format": "charla",
+      "start": null,
+      "durationMinutes": null,
+      "topics": ["Backend", "Seguridad"]
+    },
+    {
+      "id": "agentes-malla",
+      "order": 6,
+      "title": "Agentes de IA que escalan sin perder el control: el motor detrás de malla",
+      "speakerIds": ["bryan-sanabria"],
+      "format": "charla",
+      "start": null,
+      "durationMinutes": null,
+      "topics": ["IA", "Agentes"]
+    },
+    {
+      "id": "filesystem-llms",
+      "order": 7,
+      "title": "Sistema de archivos como arquitectura para LLMs",
+      "speakerIds": ["andre-izarra"],
+      "format": "charla",
+      "start": null,
+      "durationMinutes": null,
+      "topics": ["IA", "Arquitectura"]
+    },
+    {
+      "id": "mcp-adk",
+      "order": 8,
+      "title": "Construye tu primer servidor MCP con Google ADK",
+      "speakerIds": ["kevin-bravo"],
+      "format": "workshop",
+      "start": null,
+      "durationMinutes": 90,
+      "topics": ["IA", "Agentes"]
+    }
+  ]
+}
