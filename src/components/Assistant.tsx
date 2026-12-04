@@ -73,7 +73,7 @@ export function Assistant() {
         {messages.map((m, i) => (
           <li
             key={i}
-            className={`max-w-[85%] whitespace-pre-wrap rounded-3xl border-2 border-ink px-4 py-3 ${
+            className={`max-w-[85%] whitespace-pre-wrap [overflow-wrap:anywhere] rounded-3xl border-2 border-ink px-4 py-3 ${
               m.role === "user" ? "justify-self-end bg-ink text-white" : "justify-self-start bg-paper"
             }`}
           >
