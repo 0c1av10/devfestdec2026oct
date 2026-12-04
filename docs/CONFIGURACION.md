@@ -43,3 +43,11 @@ Obtener la clave en Google AI Studio (proyecto de GDG Caracas). Restringirla a l
 `.github/workflows/ci.yml` ejecuta en cada PR y push a `main`: `npm ci`, lint, typecheck, `validate:content` y build. El despliegue lo hace App Hosting; CI no necesita credenciales.
 
 Ramas sugeridas: `main` (producción), `develop` (dev), ramas de trabajo por PR.
+
+## Vercel (despliegue actual)
+
+- Proyecto `devfest-caracas-2026` (equipo `octavios-projects-ec13d0cf`): https://devfest-caracas-2026.vercel.app
+- Variable de producción: `NEXT_PUBLIC_SITE_URL=https://devfest-caracas-2026.vercel.app`. Sin ella, `SITE_URL` usa `VERCEL_PROJECT_PRODUCTION_URL`.
+- Vercel reescribe `X-Forwarded-For` con la IP del cliente, así que `ASSISTANT_TRUSTED_PROXY_HOPS=1` (valor por defecto) es correcto.
+- El límite del asistente vive en memoria de cada instancia serverless; para un límite global usa un almacén compartido (p. ej. Upstash/Firestore).
+- Desplegado con la CLI (`vercel deploy --prod`). Para despliegues automáticos, conecta el repo en Project → Settings → Git.
