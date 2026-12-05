@@ -1,20 +1,26 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
+
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+const isPaused = () => document.documentElement.dataset.marquee === "paused";
+const runningOnServer = () => false;
 
 export function MarqueeToggle() {
-  const [paused, setPaused] = useState(false);
-  useEffect(() => setPaused(document.documentElement.dataset.marquee === "paused"), []);
+  const paused = useSyncExternalStore(subscribe, isPaused, runningOnServer);
   return (
     <button
       type="button"
       className="marquee-toggle shrink-0 rounded-full border-2 border-ink bg-white px-4 py-1.5 text-sm font-medium"
       aria-pressed={paused}
       onClick={() => {
-        const next = !paused;
-        setPaused(next);
-        if (next) document.documentElement.dataset.marquee = "paused";
-        else delete document.documentElement.dataset.marquee;
+        if (paused) delete document.documentElement.dataset.marquee;
+        else document.documentElement.dataset.marquee = "paused";
+        listeners.forEach((notify) => notify());
       }}
     >
       {paused ? "Reanudar animación" : "Pausar animación"}
