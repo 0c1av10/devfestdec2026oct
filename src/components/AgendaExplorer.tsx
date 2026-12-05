@@ -36,7 +36,8 @@ export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props)
     <div>
       {!limit ? (
         <div className="mb-8 space-y-3">
-          <div role="group" aria-label="Filtrar por temática" className="flex flex-wrap gap-2">
+          <fieldset className="flex min-w-0 flex-wrap gap-2">
+            <legend className="sr-only">Filtrar por temática</legend>
             <button type="button" className={chip(topic === null)} aria-pressed={topic === null} onClick={() => setTopic(null)}>
               Todas las temáticas
             </button>
@@ -45,8 +46,9 @@ export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props)
                 {t}
               </button>
             ))}
-          </div>
-          <div role="group" aria-label="Filtrar por formato" className="flex flex-wrap gap-2">
+          </fieldset>
+          <fieldset className="flex min-w-0 flex-wrap gap-2">
+            <legend className="sr-only">Filtrar por formato</legend>
             <button type="button" className={chip(format === null)} aria-pressed={format === null} onClick={() => setFormat(null)}>
               Charlas y workshops
             </button>
@@ -55,7 +57,7 @@ export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props)
                 {FORMAT_LABEL[f]}
               </button>
             ))}
-          </div>
+          </fieldset>
           <p className="text-sm text-muted" aria-live="polite">
             {sessions.length} {sessions.length === 1 ? "sesión" : "sesiones"} · {event.timezoneLabel}
           </p>
