@@ -34,7 +34,7 @@ export function buildLlmsTxt(c: SiteContent) {
     "",
     ...agenda.sessions.map(
       (s) =>
-        `- ${s.title} — ${s.speakerIds.map(name).join(", ")} (${s.format}; ${s.topics.join(", ")}; hora: ${
+        `- [${s.title}](${SITE_URL}/agenda): ${s.speakerIds.map(name).join(", ")} (${s.format}; ${s.topics.join(", ")}; hora: ${
           s.start ? formatTime(s.start) : "por confirmar"
         }; duración: ${s.durationMinutes ? formatDuration(s.durationMinutes) : "por confirmar"})`,
     ),
