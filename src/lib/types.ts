@@ -3,6 +3,7 @@ export type SessionFormat = "charla" | "workshop";
 export interface EventInfo {
   name: string;
   organizer: string;
+  organizerUrl: string;
   tagline: string;
   description: string;
   startsAt: string;
