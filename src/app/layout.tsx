@@ -55,7 +55,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-VE" className={`${googleSans.variable} ${googleSansCode.variable}`}>
+    <html lang="es-VE" suppressHydrationWarning className={`${googleSans.variable} ${googleSansCode.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#contenido"

@@ -7,6 +7,8 @@ import { Countdown } from "@/components/Countdown";
 import { AgendaExplorer } from "@/components/AgendaExplorer";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { SITE_URL } from "@/lib/site";
+import { HeroIntro } from "@/components/HeroIntro";
+import { INTRO_BOOT } from "@/lib/intro";
 
 export default async function Home() {
   const c = await getContent();
@@ -41,11 +43,13 @@ export default async function Home() {
 
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
+      <HeroIntro />
       <section className="relative overflow-hidden border-b-2 border-ink">
         <div aria-hidden="true" className="float absolute -right-16 top-10 hidden size-44 rounded-full bg-butter md:block" />
         <div aria-hidden="true" className="absolute -bottom-20 -left-16 size-56 rotate-12 rounded-[48px] bg-butter/70" />
         <div className="container-x relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-          <div className="rise space-y-8">
+          <div className="hero-after rise space-y-8">
             <h1 className="flex flex-wrap items-center gap-x-5 gap-y-4">
               <span className="sr-only">DevFest Caracas 2026</span>
               <span aria-hidden="true">
@@ -65,7 +69,7 @@ export default async function Home() {
               </Link>
             </div>
           </div>
-          <div className="rise space-y-5 [animation-delay:150ms]">
+          <div className="hero-after rise space-y-5 [animation-delay:150ms]">
             <dl className="grid gap-px overflow-hidden rounded-[28px] border-2 border-ink bg-ink">
               {[
                 ["Fecha", event.dateLabel],

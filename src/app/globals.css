@@ -139,3 +139,55 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Home logo intro: shown only when the boot script sets html[data-intro="play"]. */
+.intro {
+  display: none;
+}
+html[data-intro="play"] .intro {
+  display: flex;
+  animation: intro-overlay 2.4s ease-in forwards;
+}
+html[data-intro="play"] .intro-logo {
+  animation: intro-logo 0.9s ease-out both;
+}
+html[data-intro="play"] .intro-dot {
+  animation: intro-dot 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.intro-dot--stripe {
+  background: repeating-linear-gradient(-45deg, #fbbc05 0 3px, transparent 3px 9px);
+}
+.intro-dot--half {
+  clip-path: inset(0 50% 0 0);
+}
+html[data-intro="play"] .hero-after {
+  animation: hero-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.9s backwards;
+}
+@keyframes intro-overlay {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes hero-in {
+  from {
+    transform: translateY(16px);
+  }
+}
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes intro-dot {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
