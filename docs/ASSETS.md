@@ -34,3 +34,7 @@ Las llaves `{ }` del componente `Brace` usan los trazados exactos del sticker of
 ## Pendiente
 
 Fotos de Yaskelly Yedra, Paulo Riveiro, David Jaimes, Josue Guedez y Kevin Bravo (se muestran iniciales con "Foto por confirmar"). Logos de patrocinadores.
+
+## Logos de tecnologías de Google (inicio)
+
+La franja "Tecnologías de Google para developers" usa los trazados de [Simple Icons](https://simpleicons.org) (paquete `simple-icons`, licencia CC0), tomados de las guías de marca oficiales de cada producto. Las marcas pertenecen a Google LLC; se muestran solo como referencia a las tecnologías del ecosistema, con su nombre al lado.
