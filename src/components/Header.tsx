@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NAV } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
 import registration from "@/content/event.json";
 
 export function Header() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => setOpen(false), [pathname]);
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
@@ -48,7 +47,7 @@ export function Header() {
             className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ink bg-white lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpenOn(open ? null : pathname)}
           >
             <span className="sr-only">{open ? "Cerrar menú" : "Abrir menú"}</span>
             <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
