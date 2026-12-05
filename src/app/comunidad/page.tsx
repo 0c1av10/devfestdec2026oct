@@ -64,7 +64,6 @@ export default async function ComunidadPage() {
             <p className="mt-3 max-w-xl text-muted">¿Tu organización quiere apoyar DevFest Caracas 2026? Escríbenos por los canales oficiales de GDG Caracas.</p>
           </div>
         )}
-        <p className="mt-10 max-w-3xl text-sm text-muted">{community.disclaimer}</p>
       </section>
     </>
   );
