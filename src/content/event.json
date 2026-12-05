@@ -14,8 +14,7 @@
   "registrationUrl": "https://gdg.community.dev/events/details/google-gdg-caracas-presents-devfest-caracas-2026/",
   "themes": ["IA", "Gemini", "Google Cloud", "Web", "Mobile", "Workshops"],
   "pending": {
-    "streaming": "Canal y enlace de la transmisión en línea por confirmar.",
-    "finalSchedule": "Las horas exactas de cada sesión están por confirmar."
+    "streaming": "Canal y enlace de la transmisión en línea por confirmar."
   },
   "sources": [
     "https://gdg.community.dev/events/details/google-gdg-caracas-presents-devfest-caracas-2026/"

@@ -33,4 +33,4 @@ Las llaves `{ }` del componente `Brace` usan los trazados exactos del sticker of
 
 ## Pendiente
 
-Fotos de Yaskelly Yedra, Paulo Riveiro, David Jaimes, Bryan Sanabria y Kevin Bravo (se muestran iniciales con "Foto por confirmar"). Logos de patrocinadores.
+Fotos de Yaskelly Yedra, Paulo Riveiro, David Jaimes, Josue Guedez y Kevin Bravo (se muestran iniciales con "Foto por confirmar"). Logos de patrocinadores.

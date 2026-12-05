@@ -7,7 +7,7 @@ export function buildLlmsTxt(c: SiteContent) {
   const { event, venue, agenda } = c;
   const name = (id: string) => c.speakers.find((s) => s.id === id)?.name ?? id;
   const pages: Record<string, string> = {
-    "/agenda": "Agenda preliminar con charlas técnicas y workshops",
+    "/agenda": "Agenda con horarios de charlas técnicas y workshops",
     "/speakers": "Speakers, cargos y sesiones",
     "/sede": "Sede, dirección y cómo llegar",
     "/comunidad": "GDG Caracas, organizadores y enlaces oficiales",

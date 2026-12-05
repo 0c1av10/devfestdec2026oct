@@ -1,93 +1,141 @@
 {
-  "status": "preliminar",
-  "note": "Orden preliminar publicado por la organización. Las horas exactas y algunas duraciones están por confirmar.",
+  "status": "actualizada",
+  "note": "Horarios y duraciones publicados por la organización. Pueden cambiar el día del evento.",
   "blocks": [
-    { "start": "09:00", "end": "10:00", "label": "Apertura y sesión técnica" },
-    { "start": "10:00", "end": "12:00", "label": "Sesiones técnicas" },
-    { "start": "12:00", "end": "13:00", "label": "Pausa de almuerzo" },
-    { "start": "13:00", "end": "15:00", "label": "Workshop práctico" },
-    { "start": "15:00", "end": "16:00", "label": "Sesión técnica y cierre" }
+    {
+      "start": "09:00",
+      "end": "12:30",
+      "label": "Charlas técnicas"
+    },
+    {
+      "start": "13:00",
+      "end": "14:45",
+      "label": "Charlas técnicas"
+    },
+    {
+      "start": "15:00",
+      "end": "17:20",
+      "label": "Workshops prácticos"
+    }
   ],
   "sessions": [
     {
       "id": "tpus",
       "order": 1,
-      "title": "TPUs",
-      "speakerIds": ["yaskelly-yedra"],
+      "title": "Introducción a las TPUs",
+      "speakerIds": [
+        "yaskelly-yedra"
+      ],
       "format": "charla",
       "start": "09:00",
       "durationMinutes": 45,
-      "topics": ["IA", "Cloud"]
-    },
-    {
-      "id": "flutter-multiplataforma",
-      "order": 2,
-      "title": "Crea una aplicación multiplataforma con Flutter y un servidor",
-      "speakerIds": ["paulo-riveiro"],
-      "format": "workshop",
-      "start": null,
-      "durationMinutes": 50,
-      "topics": ["Mobile", "Backend"]
+      "topics": [
+        "IA",
+        "Cloud"
+      ]
     },
     {
       "id": "gemma-4",
-      "order": 3,
+      "order": 2,
       "title": "Domina Gemma 4: guía práctica para desarrolladores",
-      "speakerIds": ["david-jaimes"],
-      "format": "workshop",
-      "start": null,
-      "durationMinutes": null,
-      "topics": ["IA"]
+      "speakerIds": [
+        "david-jaimes"
+      ],
+      "format": "charla",
+      "start": "10:00",
+      "durationMinutes": 40,
+      "topics": [
+        "IA"
+      ]
+    },
+    {
+      "id": "android-unicalendar",
+      "order": 3,
+      "title": "¿Cómo crear una aplicación para Android con el ecosistema de Google? Caso de UniCalendar",
+      "speakerIds": [
+        "josue-guedez"
+      ],
+      "format": "charla",
+      "start": "11:00",
+      "durationMinutes": 45,
+      "topics": [
+        "Mobile"
+      ]
     },
     {
       "id": "cerebro-antigravity",
       "order": 4,
       "title": "Un cerebro para todo el equipo: memoria compartida para programar con IA en Google Antigravity",
-      "speakerIds": ["anthony-pena"],
+      "speakerIds": [
+        "anthony-pena"
+      ],
       "format": "charla",
-      "start": null,
-      "durationMinutes": null,
-      "topics": ["IA", "Herramientas"]
+      "start": "12:00",
+      "durationMinutes": 30,
+      "topics": [
+        "IA",
+        "Herramientas"
+      ]
     },
     {
-      "id": "backend-malla",
+      "id": "local-first-crdts",
       "order": 5,
-      "title": "El backend detrás de malla.lat: pagos, conciliación bancaria y seguridad en Go",
-      "speakerIds": ["santiago-ramirez"],
+      "title": "Local-First y CRDTs: aplicaciones que no se detienen cuando falla la red",
+      "speakerIds": [
+        "santiago-ramirez"
+      ],
       "format": "charla",
-      "start": null,
-      "durationMinutes": null,
-      "topics": ["Backend", "Seguridad"]
-    },
-    {
-      "id": "agentes-malla",
-      "order": 6,
-      "title": "Agentes de IA que escalan sin perder el control: el motor detrás de malla",
-      "speakerIds": ["bryan-sanabria"],
-      "format": "charla",
-      "start": null,
-      "durationMinutes": null,
-      "topics": ["IA", "Agentes"]
+      "start": "13:00",
+      "durationMinutes": 40,
+      "topics": [
+        "Arquitectura",
+        "Backend"
+      ]
     },
     {
       "id": "filesystem-llms",
-      "order": 7,
+      "order": 6,
       "title": "Sistema de archivos como arquitectura para LLMs",
-      "speakerIds": ["andre-izarra"],
+      "speakerIds": [
+        "andre-izarra"
+      ],
       "format": "charla",
-      "start": null,
-      "durationMinutes": null,
-      "topics": ["IA", "Arquitectura"]
+      "start": "14:00",
+      "durationMinutes": 45,
+      "topics": [
+        "IA",
+        "Arquitectura"
+      ]
     },
     {
       "id": "mcp-adk",
-      "order": 8,
+      "order": 7,
       "title": "Construye tu primer servidor MCP con Google ADK",
-      "speakerIds": ["kevin-bravo"],
+      "speakerIds": [
+        "kevin-bravo"
+      ],
       "format": "workshop",
-      "start": null,
+      "start": "15:00",
       "durationMinutes": 90,
-      "topics": ["IA", "Agentes"]
+      "topics": [
+        "IA",
+        "Agentes"
+      ]
+    },
+    {
+      "id": "flutter-multiplataforma",
+      "order": 8,
+      "title": "Crea una aplicación multiplataforma con Flutter y un servidor",
+      "speakerIds": [
+        "paulo-riveiro"
+      ],
+      "format": "workshop",
+      "start": "16:30",
+      "durationMinutes": 50,
+      "topics": [
+        "Mobile",
+        "Backend"
+      ]
     }
   ]
 }
