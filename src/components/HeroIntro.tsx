@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
+import { INTRO_KEY } from "@/lib/intro";
 
 const DURATION_MS = 2400;
 
@@ -19,8 +20,18 @@ function end() {
 
 /** One-time logo intro over the home hero; CSS-driven so it never blocks content past ~2.4 s. */
 export function HeroIntro() {
-  useEffect(() => {
-    if (document.documentElement.dataset.intro !== "play") return;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    // Client-side navigation to Inicio skips the inline boot script, so start the intro here.
+    if (root.dataset.intro !== "play") {
+      try {
+        if (sessionStorage.getItem(INTRO_KEY) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        sessionStorage.setItem(INTRO_KEY, "1");
+      } catch {
+        return;
+      }
+      root.dataset.intro = "play";
+    }
     const id = setTimeout(end, DURATION_MS);
     return () => clearTimeout(id);
   }, []);
