@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Agenda, EventInfo, Speaker, Venue } from "@/lib/types";
 import { eventCalendarUrl, sessionCalendarUrl } from "@/lib/calendar";
@@ -9,6 +10,16 @@ import { Pending } from "./Pending";
 
 const FORMAT_LABEL = { charla: "Charla técnica", workshop: "Workshop" } as const;
 const FORMAT_TINT = { charla: "bg-cyan", workshop: "bg-mint" } as const;
+const AVATAR_TINTS = ["bg-mint", "bg-cyan", "bg-blush", "bg-butter"];
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("");
+}
 
 interface Props {
   agenda: Agenda;
@@ -87,17 +98,31 @@ export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props)
                   {s.credits ? <span className="rounded-full border-2 border-ink bg-butter px-3 py-0.5 text-xs font-medium">Incluye créditos</span> : null}
                 </div>
                 <h3 className="text-xl leading-snug font-medium text-balance sm:text-2xl">{s.title}</h3>
-                <p className="mt-2 text-muted">
-                  {people.map((p, i) => (
-                    <span key={p.id}>
-                      {i ? ", " : ""}
-                      <Link href={`/speakers#${p.id}`} className="text-link underline-offset-2 hover:underline">
-                        {p.name}
-                      </Link>
-                    </span>
-                  ))}
-                  <span className="font-mono text-xs"> · {s.topics.join(" · ")}</span>
-                </p>
+                <ul className="mt-3 grid gap-2">
+                  {people.map((p) => {
+                    const role = [p.role, p.company].filter(Boolean).join(" · ");
+                    return (
+                      <li key={p.id} className="flex items-center gap-3">
+                        <span className="relative size-11 shrink-0 overflow-hidden rounded-full border-2 border-ink">
+                          {p.photo ? (
+                            <Image src={p.photo} alt={`Foto de ${p.name}`} fill sizes="44px" className="object-cover" />
+                          ) : (
+                            <span aria-hidden="true" className={`flex h-full w-full items-center justify-center text-sm font-bold ${AVATAR_TINTS[speakers.indexOf(p) % AVATAR_TINTS.length]}`}>
+                              {initials(p.name)}
+                            </span>
+                          )}
+                        </span>
+                        <span className="min-w-0 leading-tight">
+                          <Link href={`/speakers#${p.id}`} className="font-medium text-link underline-offset-2 hover:underline">
+                            {p.name}
+                          </Link>
+                          {role ? <span className="block text-sm text-muted">{role}</span> : null}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-2 font-mono text-xs text-muted">{s.topics.join(" · ")}</p>
               </div>
               <a
                 href={cal ?? wholeEvent}
