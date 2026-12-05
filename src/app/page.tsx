@@ -55,7 +55,7 @@ export default async function Home() {
       <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
       <HeroIntro />
       <section className="relative overflow-hidden border-b-2 border-ink">
-        <div aria-hidden="true" className="overflow-hidden bg-ink py-2 font-mono text-xs uppercase tracking-[0.25em] text-white">
+        <div aria-hidden="true" className="overflow-hidden bg-ink py-2 text-xs font-medium uppercase tracking-[0.2em] text-white">
           <div className="marquee" style={{ ["--dur" as string]: "30s" }}>
             {[0, 1].map((k) => (
               <p key={k} className="flex shrink-0">
@@ -72,7 +72,7 @@ export default async function Home() {
         <div aria-hidden="true" className="absolute -bottom-20 -left-16 size-56 rotate-12 rounded-[48px] bg-butter/70" />
         <div className="container-x relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div className="space-y-8">
-            <h1 className="sc-up flex flex-wrap items-center gap-x-5 gap-y-4" style={{ ["--d" as string]: "0.3s" }}>
+            <h1 className="sc-up flex flex-wrap items-center gap-x-5 gap-y-4" style={{ ["--d" as string]: "0s" }}>
               <span className="sr-only">DevFest Caracas 2026</span>
               <span aria-hidden="true">
                 <Wordmark location="Caracas" />
@@ -81,10 +81,10 @@ export default async function Home() {
                 2026
               </span>
             </h1>
-            <p className="sc-up max-w-xl text-xl leading-relaxed text-balance sm:text-2xl" style={{ ["--d" as string]: "0.5s" }}>
+            <p className="sc-up max-w-xl text-xl leading-relaxed text-balance sm:text-2xl" style={{ ["--d" as string]: "0.08s" }}>
               {event.tagline}
             </p>
-            <div className="sc-up flex flex-wrap gap-3" style={{ ["--d" as string]: "0.7s" }}>
+            <div className="sc-up flex flex-wrap gap-3" style={{ ["--d" as string]: "0.16s" }}>
               <a href={event.registrationUrl} target="_blank" rel="noopener" className="btn btn-primary">
                 Regístrate gratis
               </a>
@@ -94,14 +94,14 @@ export default async function Home() {
             </div>
             <dl className="grid gap-5 sm:grid-cols-2">
               {facts.map(([k, v], i) => (
-                <div key={k} className="sc-rail" style={{ ["--d" as string]: `${0.9 + i * 0.15}s` }}>
+                <div key={k} className="sc-rail" style={{ ["--d" as string]: `${0.24 + i * 0.08}s` }}>
                   <dt className="font-mono text-sm text-muted">{k}</dt>
                   <dd className="mt-1 font-medium leading-snug">{v}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div className="sc-up space-y-5" style={{ ["--d" as string]: "0.9s" }}>
+          <div className="sc-up space-y-5" style={{ ["--d" as string]: "0.12s" }}>
             {heroPhoto && (
               <div className="frame relative aspect-square bg-white">
                 <Image

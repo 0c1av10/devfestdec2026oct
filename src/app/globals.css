@@ -132,7 +132,7 @@
 
 /* Home hero: staggered entrances, slow zoom and marquees. */
 .sc-up {
-  animation: sc-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+  animation: sc-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
 }
 .sc-rail {
   position: relative;
@@ -177,7 +177,7 @@ html[data-marquee="paused"] .marquee {
 @keyframes sc-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(18px);
   }
 }
 @keyframes sc-rail {
