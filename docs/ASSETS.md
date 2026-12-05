@@ -37,4 +37,12 @@ Fotos de Yaskelly Yedra, Paulo Riveiro, David Jaimes, Josue Guedez y Kevin Bravo
 
 ## Logos de tecnologías de Google (inicio)
 
-La franja "Tecnologías de Google para developers" usa los trazados de [Simple Icons](https://simpleicons.org) (paquete `simple-icons`, licencia CC0), tomados de las guías de marca oficiales de cada producto. Las marcas pertenecen a Google LLC; se muestran solo como referencia a las tecnologías del ecosistema, con su nombre al lado.
+La franja "Tecnologías de Google para developers" muestra productos actuales de Google. Las marcas pertenecen a Google LLC; se muestran solo como referencia a las tecnologías del ecosistema, con su nombre al lado.
+
+| Archivo | Fuente oficial |
+| --- | --- |
+| `public/tech/gemini.webp`, `ai-studio.webp`, `jules.webp`, `notebooklm.webp` | `www.gstatic.com/images/branding/productlogos/<producto>/v1/` (reducidos a 96 px) |
+| `public/tech/antigravity.webp` | `antigravity.google/assets/image/antigravity-logo.png` |
+| `public/tech/adk.webp` | `adk.dev/assets/agent-development-kit.png` |
+| `public/tech/gemma.svg` | Logo de Gemma del sitio de Google DeepMind (`storage.googleapis.com/gdm-deepmind-com-prod-public`) |
+| Firebase, Google Cloud, Android, Flutter, Kaggle | Trazados de [Simple Icons](https://simpleicons.org) (paquete `simple-icons`, CC0) |
