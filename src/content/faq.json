@@ -1,0 +1,14 @@
+{
+  "items": [
+    { "id": "registro", "category": "Registro", "q": "¿Cómo me registro?", "a": "Confirma tu asistencia (RSVP) en la página oficial del evento en Google Developer Groups. El registro es gratuito." },
+    { "id": "costo", "category": "Registro", "q": "¿Tiene costo?", "a": "No. La participación es gratuita." },
+    { "id": "cupos", "category": "Registro", "q": "¿Hay cupos limitados?", "a": "Sí, los cupos presenciales en el auditorio son limitados. Te recomendamos registrarte con anticipación." },
+    { "id": "horario", "category": "Horarios", "q": "¿A qué hora empieza y termina?", "a": "El viernes 11 de diciembre de 2026, de 9:00 a. m. a 5:20 p. m., hora de Venezuela (GMT-4)." },
+    { "id": "agenda-horas", "category": "Horarios", "q": "¿Ya están las horas de cada charla?", "a": "Sí. La agenda muestra la hora y la duración de cada charla y workshop. Pueden cambiar el día del evento." },
+    { "id": "modalidad", "category": "Modalidad", "q": "¿Es presencial o en línea?", "a": "Es un evento híbrido: presencial en la Escuela de Computación de la UCV y en línea. El canal y el enlace de la transmisión están por confirmar." },
+    { "id": "laptop", "category": "Requisitos", "q": "¿Necesito llevar laptop?", "a": "Para los workshops se recomienda traer tu propia laptop, ya que se realizan en el auditorio y no en un laboratorio." },
+    { "id": "nivel", "category": "Requisitos", "q": "¿Necesito experiencia previa?", "a": "El evento está pensado para desarrolladores, estudiantes, profesionales, docentes y cualquier persona con interés en la tecnología. Los requisitos específicos de cada workshop están por confirmar." },
+    { "id": "sede", "category": "Información general", "q": "¿Dónde es?", "a": "En el Auditorio Dr. Manuel Bemporad, Escuela de Computación, Facultad de Ciencias de la UCV, Paseo Los Ilustres, Caracas." },
+    { "id": "organiza", "category": "Información general", "q": "¿Quién organiza?", "a": "GDG Caracas, el Google Developer Group de Caracas. DevFest es una campaña anual de la red global de Google Developer Groups." }
+  ]
+}

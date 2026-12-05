@@ -1,0 +1,25 @@
+{
+  "name": "GDG Caracas",
+  "about": "Google Developer Group (GDG) Caracas es la comunidad oficial de desarrolladores de Google en Caracas, Venezuela: una comunidad abierta, liderada por voluntarios y respaldada por el programa global de Google Developer Groups.",
+  "mission": "Impulsar el crecimiento del ecosistema tecnológico venezolano mediante el aprendizaje continuo, la colaboración y el fortalecimiento de comunidades técnicas alrededor de las tecnologías de Google.",
+  "initiatives": ["Build with AI", "Google Cloud Study Jams", "AI for Science", "DevFest", "Tech Talks & Workshops", "Community Meetups"],
+  "organizers": [
+    { "name": "Yaskelly Yedra", "role": "GDG Organizer", "company": "AIT Smart Solutions CA" },
+    { "name": "Andres Sanoja", "role": "Profesor e Investigador", "company": "UCV" },
+    { "name": "Anthony Peña", "role": "Cofounder, CMO and COO", "company": "malla.lat" },
+    { "name": "David José Jaimes Henriquez", "role": "Campus Expert", "company": null },
+    { "name": "Santiago Ramirez", "role": "CTO", "company": "malla.lat" },
+    { "name": "Emilys Dominguez", "role": "Web Designer", "company": "Freelancer" },
+    { "name": "Paulo Riveiro", "role": "Founder", "company": "VeirosTech" }
+  ],
+  "sponsors": [],
+  "links": [
+    { "label": "GDG Caracas en Google Developer Groups", "url": "https://gdg.community.dev/gdg-caracas/" },
+    { "label": "GitHub", "url": "https://github.com/gdg-caracas" },
+    { "label": "Instagram", "url": "https://www.instagram.com/gdgccsve/" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/company/gdgccsve/" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@gdgccsve" },
+    { "label": "DevFest en Google for Developers", "url": "https://developers.google.com/community/devfest/?hl=es-419" }
+  ],
+  "disclaimer": "GDG Caracas es una comunidad independiente. Las actividades y opiniones expresadas por sus organizadores y miembros no representan necesariamente la posición oficial de Google."
+}
