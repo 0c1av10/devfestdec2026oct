@@ -45,7 +45,7 @@ export default async function Home() {
       },
       { "@type": "VirtualLocation", url: event.registrationUrl },
     ],
-    organizer: { "@type": "Organization", name: event.organizer, url: "https://gdg.community.dev/gdg-caracas/" },
+    organizer: { "@type": "Organization", name: event.organizer, url: event.organizerUrl },
     offers: { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock", url: event.registrationUrl },
     performer: c.speakers.map((s) => ({ "@type": "Person", name: s.name })),
   };

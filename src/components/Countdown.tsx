@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+function subscribe(onTick: () => void) {
+  const id = setInterval(onTick, 1000);
+  return () => clearInterval(id);
+}
+const currentSecond = () => Math.floor(Date.now() / 1000) * 1000;
+const noClockOnServer = () => null;
 
 function parts(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
@@ -8,13 +15,7 @@ function parts(ms: number) {
 }
 
 export function Countdown({ startsAt, endsAt }: { startsAt: string; endsAt: string }) {
-  const [now, setNow] = useState<number | null>(null);
-
-  useEffect(() => {
-    setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
+  const now = useSyncExternalStore<number | null>(subscribe, currentSecond, noClockOnServer);
 
   const start = new Date(startsAt).getTime();
   const end = new Date(endsAt).getTime();
