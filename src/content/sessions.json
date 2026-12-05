@@ -120,7 +120,8 @@
       "topics": [
         "IA",
         "Agentes"
-      ]
+      ],
+      "credits": true
     },
     {
       "id": "flutter-multiplataforma",
@@ -135,7 +136,8 @@
       "topics": [
         "Mobile",
         "Backend"
-      ]
+      ],
+      "credits": true
     }
   ]
 }

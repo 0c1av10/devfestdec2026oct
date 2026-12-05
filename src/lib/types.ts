@@ -34,6 +34,7 @@ export interface Session {
   start: string | null;
   durationMinutes: number | null;
   topics: string[];
+  credits?: boolean;
 }
 
 export interface Agenda {

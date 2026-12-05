@@ -82,6 +82,7 @@ export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props)
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span className={`rounded-full border-2 border-ink px-3 py-0.5 text-xs font-medium ${FORMAT_TINT[s.format]}`}>{FORMAT_LABEL[s.format]}</span>
                   {s.durationMinutes ? <span className="font-mono text-xs text-muted">{formatDuration(s.durationMinutes)}</span> : <Pending>Duración por confirmar</Pending>}
+                  {s.credits ? <span className="rounded-full border-2 border-ink bg-butter px-3 py-0.5 text-xs font-medium">Incluye créditos</span> : null}
                 </div>
                 <h3 className="text-xl leading-snug font-medium text-balance sm:text-2xl">{s.title}</h3>
                 <p className="mt-2 text-muted">

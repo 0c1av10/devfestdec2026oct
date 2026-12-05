@@ -17,7 +17,7 @@ export function buildKnowledge(c: SiteContent) {
     lines.push(
       `Sesión #${s.order} [${s.id}] "${s.title}" — ${who}. Formato: ${s.format}. Temas: ${s.topics.join(", ")}. Hora: ${
         s.start ? formatTime(s.start) : "por confirmar"
-      }. Duración: ${s.durationMinutes ? formatDuration(s.durationMinutes) : "por confirmar"}.`,
+      }. Duración: ${s.durationMinutes ? formatDuration(s.durationMinutes) : "por confirmar"}.${s.credits ? " Incluye créditos." : ""}`,
     );
   });
   lines.push("\nSPEAKERS:");

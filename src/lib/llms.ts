@@ -36,7 +36,7 @@ export function buildLlmsTxt(c: SiteContent) {
       (s) =>
         `- [${s.title}](${SITE_URL}/agenda): ${s.speakerIds.map(name).join(", ")} (${s.format}; ${s.topics.join(", ")}; hora: ${
           s.start ? formatTime(s.start) : "por confirmar"
-        }; duración: ${s.durationMinutes ? formatDuration(s.durationMinutes) : "por confirmar"})`,
+        }; duración: ${s.durationMinutes ? formatDuration(s.durationMinutes) : "por confirmar"}${s.credits ? "; incluye créditos" : ""})`,
     ),
     "",
     "## Optional",
