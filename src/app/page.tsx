@@ -7,12 +7,23 @@ import { Countdown } from "@/components/Countdown";
 import { AgendaExplorer } from "@/components/AgendaExplorer";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { SITE_URL } from "@/lib/site";
+import { HeroIntro } from "@/components/HeroIntro";
+import { INTRO_BOOT } from "@/lib/intro";
+import { TechMarquee } from "@/components/TechMarquee";
+import { MapEmbed } from "@/components/MapEmbed";
 
 export default async function Home() {
   const c = await getContent();
   const { event, venue } = c;
   const featured = c.speakers.slice(0, 4);
-  const venuePhoto = venue.photos[1] ?? venue.photos[0];
+  const heroPhoto = venue.photos[1] ?? venue.photos[0];
+  const facts = [
+    ["Fecha", event.dateLabel],
+    ["Hora", `${event.timeLabel} · GMT-4`],
+    ["Lugar", `${venue.name}, Escuela de Computación UCV`],
+    ["Modalidad", `${event.modality} · ${event.price}`],
+  ];
+  const ticker = [event.name, event.dateLabel, `${event.timeLabel} GMT-4`, "Escuela de Computación · UCV", "Híbrido", event.price];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -41,12 +52,27 @@ export default async function Home() {
 
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT }} />
+      <HeroIntro />
       <section className="relative overflow-hidden border-b-2 border-ink">
-        <div aria-hidden="true" className="float absolute -right-16 top-10 hidden size-44 rounded-full bg-butter md:block" />
+        <div aria-hidden="true" className="overflow-hidden bg-ink py-2 text-xs font-medium uppercase tracking-[0.2em] text-white">
+          <div className="marquee" style={{ ["--dur" as string]: "30s" }}>
+            {[0, 1].map((k) => (
+              <p key={k} className="flex shrink-0">
+                {ticker.map((t) => (
+                  <span key={t} className="px-6">
+                    {t}
+                  </span>
+                ))}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div aria-hidden="true" className="float absolute -right-16 top-24 hidden size-44 rounded-full bg-butter md:block" />
         <div aria-hidden="true" className="absolute -bottom-20 -left-16 size-56 rotate-12 rounded-[48px] bg-butter/70" />
-        <div className="container-x relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-          <div className="rise space-y-8">
-            <h1 className="flex flex-wrap items-center gap-x-5 gap-y-4">
+        <div className="container-x relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+          <div className="space-y-8">
+            <h1 className="sc-up flex flex-wrap items-center gap-x-5 gap-y-4" style={{ ["--d" as string]: "0s" }}>
               <span className="sr-only">DevFest Caracas 2026</span>
               <span aria-hidden="true">
                 <Wordmark location="Caracas" />
@@ -55,8 +81,10 @@ export default async function Home() {
                 2026
               </span>
             </h1>
-            <p className="max-w-xl text-xl leading-relaxed text-balance sm:text-2xl">{event.tagline}</p>
-            <div className="flex flex-wrap gap-3">
+            <p className="sc-up max-w-xl text-xl leading-relaxed text-balance sm:text-2xl" style={{ ["--d" as string]: "0.08s" }}>
+              {event.tagline}
+            </p>
+            <div className="sc-up flex flex-wrap gap-3" style={{ ["--d" as string]: "0.16s" }}>
               <a href={event.registrationUrl} target="_blank" rel="noopener" className="btn btn-primary">
                 Regístrate gratis
               </a>
@@ -64,21 +92,28 @@ export default async function Home() {
                 Ver agenda
               </Link>
             </div>
-          </div>
-          <div className="rise space-y-5 [animation-delay:150ms]">
-            <dl className="grid gap-px overflow-hidden rounded-[28px] border-2 border-ink bg-ink">
-              {[
-                ["Fecha", event.dateLabel],
-                ["Hora", `${event.timeLabel} · GMT-4`],
-                ["Lugar", `${venue.name}, Escuela de Computación UCV`],
-                ["Modalidad", `${event.modality} · ${event.price}`],
-              ].map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 bg-white px-5 py-4">
+            <dl className="grid gap-5 sm:grid-cols-2">
+              {facts.map(([k, v], i) => (
+                <div key={k} className="sc-rail" style={{ ["--d" as string]: `${0.24 + i * 0.08}s` }}>
                   <dt className="font-mono text-sm text-muted">{k}</dt>
-                  <dd className="font-medium">{v}</dd>
+                  <dd className="mt-1 font-medium leading-snug">{v}</dd>
                 </div>
               ))}
             </dl>
+          </div>
+          <div className="sc-up space-y-5" style={{ ["--d" as string]: "0.12s" }}>
+            {heroPhoto && (
+              <div className="frame relative aspect-square bg-white">
+                <Image
+                  src={heroPhoto.src}
+                  alt={heroPhoto.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 34rem, 100vw"
+                  className="sc-zoom object-cover"
+                />
+              </div>
+            )}
             <Countdown startsAt={event.startsAt} endsAt={event.endsAt} />
             <a href={eventCalendarUrl(event, venue)} target="_blank" rel="noopener" className="inline-block text-link underline">
               Añadir a Google Calendar
@@ -86,6 +121,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      <TechMarquee />
 
       <section className="container-x grid gap-10 py-20 lg:grid-cols-2 lg:items-center">
         <div className="space-y-5">
@@ -154,15 +190,22 @@ export default async function Home() {
               <br />
               {venue.institution}
             </p>
-            <Link href="/sede" className="btn btn-primary">
-              Cómo llegar
-            </Link>
-          </div>
-          {venuePhoto && (
-            <div className="relative aspect-square border-t-2 border-ink md:border-t-0 md:border-l-2">
-              <Image src={venuePhoto.src} alt={venuePhoto.alt} fill sizes="(min-width: 768px) 416px, 100vw" className="object-cover" />
+            <p className="text-muted">{venue.address}</p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/sede" className="btn btn-primary">
+                Cómo llegar
+              </Link>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue.mapsQuery)}`} target="_blank" rel="noopener" className="btn btn-ghost">
+                Abrir en Google Maps
+              </a>
             </div>
-          )}
+          </div>
+          <MapEmbed
+            query={venue.mapsQuery}
+            title={venue.name}
+            auto
+            className="relative min-h-80 border-t-2 border-ink bg-white md:border-t-0 md:border-l-2"
+          />
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

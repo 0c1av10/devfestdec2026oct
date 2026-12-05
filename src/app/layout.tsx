@@ -5,6 +5,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { CursorColor } from "@/components/CursorColor";
 import { SITE_URL } from "@/lib/site";
 
 const googleSans = localFont({
@@ -55,7 +56,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-VE" className={`${googleSans.variable} ${googleSansCode.variable}`}>
+    <html lang="es-VE" suppressHydrationWarning className={`${googleSans.variable} ${googleSansCode.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#contenido"
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="contenido">{children}</main>
         <Footer />
+        <CursorColor />
         {GA_ID ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

@@ -34,3 +34,15 @@ Las llaves `{ }` del componente `Brace` usan los trazados exactos del sticker of
 ## Pendiente
 
 Fotos de Yaskelly Yedra, Paulo Riveiro, David Jaimes, Josue Guedez y Kevin Bravo (se muestran iniciales con "Foto por confirmar"). Logos de patrocinadores.
+
+## Logos de tecnologías de Google (inicio)
+
+La franja "Tecnologías de Google para developers" muestra productos actuales de Google. Las marcas pertenecen a Google LLC; se muestran solo como referencia a las tecnologías del ecosistema, con su nombre al lado.
+
+| Archivo | Fuente oficial |
+| --- | --- |
+| `public/tech/gemini.webp`, `ai-studio.webp`, `jules.webp`, `notebooklm.webp` | `www.gstatic.com/images/branding/productlogos/<producto>/v1/` (reducidos a 96 px) |
+| `public/tech/antigravity.webp` | `antigravity.google/assets/image/antigravity-logo.png` |
+| `public/tech/adk.webp` | `adk.dev/assets/agent-development-kit.png` |
+| `public/tech/gemma.svg` | Logo de Gemma del sitio de Google DeepMind (`storage.googleapis.com/gdm-deepmind-com-prod-public`) |
+| Firebase, Google Cloud, Android, Flutter, Kaggle | Trazados de [Simple Icons](https://simpleicons.org) (paquete `simple-icons`, CC0) |
