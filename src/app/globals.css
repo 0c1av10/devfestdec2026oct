@@ -130,10 +130,24 @@
   }
 }
 
-/* Google-colored cursor on precise pointers. */
+/* Single Google-colored cursor on precise pointers; CursorColor rotates html[data-cursor]. */
 @media (pointer: fine) {
   html {
-    cursor: url("/cursor-google.svg") 3 2, auto;
+    --cur: url("/cursor-blue.svg");
+    --cur-pointer: url("/cursor-blue-pointer.svg");
+    cursor: var(--cur) 3 2, auto;
+  }
+  html[data-cursor="red"] {
+    --cur: url("/cursor-red.svg");
+    --cur-pointer: url("/cursor-red-pointer.svg");
+  }
+  html[data-cursor="yellow"] {
+    --cur: url("/cursor-yellow.svg");
+    --cur-pointer: url("/cursor-yellow-pointer.svg");
+  }
+  html[data-cursor="green"] {
+    --cur: url("/cursor-green.svg");
+    --cur-pointer: url("/cursor-green-pointer.svg");
   }
   a,
   button,
@@ -141,7 +155,7 @@
   label,
   select,
   [role="button"] {
-    cursor: url("/cursor-google-pointer.svg") 3 2, pointer;
+    cursor: var(--cur-pointer) 3 2, pointer;
   }
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"]),
   textarea {
