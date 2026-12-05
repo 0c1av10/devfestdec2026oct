@@ -13,6 +13,7 @@ No se ha desplegado nada públicamente. Esta guía deja todo listo para cuando l
 | `ASSISTANT_RATE_PER_MINUTE` | runtime | Por defecto 6 |
 | `ASSISTANT_RATE_PER_DAY` | runtime | Por defecto 60 |
 | `ASSISTANT_TRUSTED_PROXY_HOPS` | runtime | Proxies de confianza que agregan IP a `X-Forwarded-For` (por defecto 1; `apphosting.yaml` usa 2 porque el balanceador de Google añade `<cliente>, <balanceador>`). Si todos reciben 429 a la vez, revisa este valor. El límite usa la IP que agrega el último proxy de confianza, nunca la que manda el cliente |
+| `GOOGLE_SITE_VERIFICATION` | build | Token de Google Search Console (método etiqueta HTML); opcional |
 
 Local: copiar `.env.example` a `.env.local` (ignorado por git).
 
@@ -51,3 +52,10 @@ Ramas sugeridas: `main` (producción), `develop` (dev), ramas de trabajo por PR.
 - Vercel reescribe `X-Forwarded-For` con la IP del cliente, así que `ASSISTANT_TRUSTED_PROXY_HOPS=1` (valor por defecto) es correcto.
 - El límite del asistente vive en memoria de cada instancia serverless; para un límite global usa un almacén compartido (p. ej. Upstash/Firestore).
 - Desplegado con la CLI (`vercel deploy --prod`). Para despliegues automáticos, conecta el repo en Project → Settings → Git.
+
+## Buscadores y LLMs
+
+- `robots.txt` permite todo salvo `/api/` y enlaza `sitemap.xml`.
+- `llms.txt` y `llms-full.txt` se generan desde los JSON, igual que el sitio.
+- El inicio publica JSON-LD `Event` (fecha, sede, modalidad híbrida, gratuito) y la FAQ publica `FAQPage`.
+- Google: en [Search Console](https://search.google.com/search-console) agrega la propiedad con prefijo de URL, elige "Etiqueta HTML", copia el valor de `content` en `GOOGLE_SITE_VERIFICATION` (Vercel → Settings → Environment Variables), vuelve a desplegar, verifica y envía `sitemap.xml`.

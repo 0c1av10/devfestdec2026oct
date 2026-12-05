@@ -6,12 +6,38 @@ import { Wordmark } from "@/components/Wordmark";
 import { Countdown } from "@/components/Countdown";
 import { AgendaExplorer } from "@/components/AgendaExplorer";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
+import { SITE_URL } from "@/lib/site";
 
 export default async function Home() {
   const c = await getContent();
   const { event, venue } = c;
   const featured = c.speakers.slice(0, 4);
   const venuePhoto = venue.photos[1] ?? venue.photos[0];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.name,
+    description: event.description,
+    startDate: event.startsAt,
+    endDate: event.endsAt,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
+    inLanguage: "es",
+    isAccessibleForFree: true,
+    url: SITE_URL,
+    image: [`${SITE_URL}/og.png`],
+    location: [
+      {
+        "@type": "Place",
+        name: `${venue.name}, ${venue.building}, ${venue.institution}`,
+        address: { "@type": "PostalAddress", streetAddress: "Paseo Los Ilustres", addressLocality: "Caracas", postalCode: "1040", addressRegion: "Distrito Capital", addressCountry: "VE" },
+      },
+      { "@type": "VirtualLocation", url: event.registrationUrl },
+    ],
+    organizer: { "@type": "Organization", name: event.organizer, url: "https://gdg.community.dev/gdg-caracas/" },
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD", availability: "https://schema.org/InStock", url: event.registrationUrl },
+    performer: c.speakers.map((s) => ({ "@type": "Person", name: s.name })),
+  };
 
   return (
     <>
@@ -139,6 +165,7 @@ export default async function Home() {
           )}
         </div>
       </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
 }
