@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 export function MarqueeToggle() {
   const [paused, setPaused] = useState(false);
+  useEffect(() => setPaused(document.documentElement.dataset.marquee === "paused"), []);
   return (
     <button
       type="button"
