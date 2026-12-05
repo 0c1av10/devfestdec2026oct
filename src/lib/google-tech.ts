@@ -1,0 +1,35 @@
+import {
+  siAndroid,
+  siAndroidstudio,
+  siDart,
+  siFirebase,
+  siFlutter,
+  siGo,
+  siGooglechrome,
+  siGooglecloud,
+  siGooglecolab,
+  siGooglegemini,
+  siGooglemaps,
+  siJetpackcompose,
+  siKaggle,
+  siTensorflow,
+  type SimpleIcon,
+} from "simple-icons";
+
+/** Official Google developer product marks (paths from Simple Icons, CC0; trademarks of Google LLC). */
+export const GOOGLE_TECH: SimpleIcon[] = [
+  siGooglegemini,
+  siAndroid,
+  siFlutter,
+  siGooglecloud,
+  siFirebase,
+  siDart,
+  siTensorflow,
+  siKaggle,
+  siGooglecolab,
+  siAndroidstudio,
+  siJetpackcompose,
+  siGo,
+  siGooglechrome,
+  siGooglemaps,
+];

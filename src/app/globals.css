@@ -130,7 +130,95 @@
   }
 }
 
+/* Home hero: staggered entrances, slow zoom and marquees. */
+.sc-up {
+  animation: sc-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+.sc-rail {
+  position: relative;
+  padding-left: 1rem;
+  animation: sc-rail 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+.sc-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-g-yellow);
+  transform-origin: top;
+  animation: sc-rule 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0s) + 0.15s) both;
+}
+.sc-zoom {
+  animation: sc-zoom 14s ease-out both;
+}
+html[data-intro="play"] .sc-up,
+html[data-intro="play"] .sc-rail {
+  animation-delay: calc(var(--d, 0s) + 2s);
+}
+html[data-intro="play"] .sc-rail::before {
+  animation-delay: calc(var(--d, 0s) + 2.15s);
+}
+html[data-intro="play"] .sc-zoom {
+  animation-delay: 1.8s;
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: sc-marquee var(--dur, 28s) linear infinite;
+}
+.marquee-wrap:hover .marquee,
+.marquee-wrap:focus-within .marquee,
+html[data-marquee="paused"] .marquee {
+  animation-play-state: paused;
+}
+@keyframes sc-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes sc-rail {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes sc-rule {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sc-zoom {
+  from {
+    transform: scale(1.04);
+  }
+}
+@keyframes sc-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee-wrap .marquee {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-wrap ul {
+    flex-shrink: 1;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+  .marquee-dup,
+  .marquee-toggle {
+    display: none !important;
+  }
   *,
   *::before,
   *::after {
@@ -160,9 +248,6 @@ html[data-intro="play"] .intro-dot {
 .intro-dot--half {
   clip-path: inset(0 50% 0 0);
 }
-html[data-intro="play"] .hero-after {
-  animation: hero-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.9s backwards;
-}
 @keyframes intro-overlay {
   0%,
   80% {
@@ -172,11 +257,6 @@ html[data-intro="play"] .hero-after {
   100% {
     opacity: 0;
     visibility: hidden;
-  }
-}
-@keyframes hero-in {
-  from {
-    transform: translateY(16px);
   }
 }
 @keyframes intro-logo {
