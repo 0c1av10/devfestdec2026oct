@@ -130,6 +130,28 @@
   }
 }
 
+/* Google-colored cursor on precise pointers. */
+@media (pointer: fine) {
+  html {
+    cursor: url("/cursor-google.svg") 3 2, auto;
+  }
+  a,
+  button,
+  summary,
+  label,
+  select,
+  [role="button"] {
+    cursor: url("/cursor-google-pointer.svg") 3 2, pointer;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"]),
+  textarea {
+    cursor: text;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+}
+
 /* Home hero: staggered entrances, slow zoom and marquees. */
 .sc-up {
   animation: sc-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
