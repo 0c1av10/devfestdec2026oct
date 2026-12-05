@@ -117,7 +117,7 @@ export default async function Home() {
               Agenda completa
             </Link>
           </div>
-          <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={event} venue={venue} limit={3} />
+          <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={event} venue={venue} />
         </div>
       </section>
 
