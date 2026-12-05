@@ -161,7 +161,7 @@ export default async function Home() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-4xl font-medium tracking-tight sm:text-5xl">Speakers</h2>
           <Link href="/speakers" className="btn btn-ghost">
-            Los {c.speakers.length} speakers
+            Ver los {c.speakers.length} speakers
           </Link>
         </div>
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">

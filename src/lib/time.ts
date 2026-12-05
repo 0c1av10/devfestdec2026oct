@@ -7,7 +7,6 @@ export function toEventDate(hhmm: string) {
 
 export function formatTime(hhmm: string) {
   const [h, m] = hhmm.split(":").map(Number);
-  if (h === 12 && m === 0) return "12:00 m.";
   const suffix = h < 12 ? "a. m." : "p. m.";
   const hour = h % 12 === 0 ? 12 : h % 12;
   return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
