@@ -5,7 +5,7 @@
     { "id": "david-jaimes", "name": "David Jose Jaimes Henriquez", "role": "Campus Expert", "company": "GitHub Education", "photo": null, "bio": null, "links": [] },
     { "id": "anthony-pena", "name": "Anthony Peña", "role": "Cofundador", "company": "malla.lat", "photo": "/speakers/anthony-pena.webp", "bio": null, "links": [] },
     { "id": "santiago-ramirez", "name": "Santiago Ramirez", "role": "Cofundador · CTO", "company": "malla.lat", "photo": "/speakers/santiago-ramirez.webp", "bio": null, "links": [] },
-    { "id": "josue-guedez", "name": "Josue Guedez", "role": null, "company": null, "photo": null, "bio": null, "links": [] },
+    { "id": "josue-guedez", "name": "Josue Guedez", "role": null, "company": null, "photo": "/speakers/josue-guedez.webp", "bio": null, "links": [] },
     { "id": "andre-izarra", "name": "Andre Alexander Izarra", "role": "Software Developer", "company": "Freelancer", "photo": "/speakers/andre-izarra.webp", "bio": null, "links": [] },
     { "id": "kevin-bravo", "name": "Kevin Bravo", "role": "Lead Engineer", "company": "Standard.ad", "photo": "/speakers/kevin-bravo.webp", "bio": null, "links": [] }
   ]
