@@ -230,10 +230,10 @@ export function demoAnswer(question: string, c: SiteContent) {
               : 0),
         0,
       );
-      return {
-        text: e.text,
-        score: score ? score + (e.session ? 0.01 : 0) : 0,
-      };
+      // A hit found only in the biography answers with the full biography, not the summary.
+      const inBio = !!e.secondary && q.some((w) => !matches(e.lt, w) && matches(e.st, w));
+      const text = inBio ? e.text.replace(brief(e.secondary!), e.secondary!.replace(/\s+/g, " ").trim()) : e.text;
+      return { text, score: score ? score + (e.session ? 0.01 : 0) : 0 };
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);
