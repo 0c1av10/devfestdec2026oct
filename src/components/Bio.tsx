@@ -17,6 +17,9 @@ export function Bio({
         <span className="text-link underline underline-offset-2 group-open/bio:hidden">
           Ver más
         </span>
+        <span className="hidden text-link underline underline-offset-2 group-open/bio:inline">
+          Ver menos
+        </span>
       </summary>
       <p className="whitespace-pre-line">{text}</p>
     </details>
