@@ -4,30 +4,30 @@
   "blocks": [
     {
       "start": "09:00",
-      "end": "12:30",
-      "label": "Charlas técnicas"
+      "end": "09:15",
+      "label": "Bienvenida y apertura · Equipo GDG Caracas"
     },
     {
-      "start": "13:00",
-      "end": "14:45",
-      "label": "Charlas técnicas"
+      "start": "09:15",
+      "end": "17:00",
+      "label": "Charlas técnicas y workshops"
     },
     {
-      "start": "15:00",
-      "end": "17:20",
-      "label": "Workshops prácticos"
+      "start": "17:00",
+      "end": "17:15",
+      "label": "Cierre y agradecimientos · Equipo GDG Caracas"
     }
   ],
   "sessions": [
     {
       "id": "tpus",
       "order": 1,
-      "title": "Introducción a las TPUs",
+      "title": "Computación acelerada para IA: introducción a las TPUs",
       "speakerIds": [
         "yaskelly-yedra"
       ],
       "format": "charla",
-      "start": "09:00",
+      "start": "09:15",
       "durationMinutes": 45,
       "topics": [
         "IA",
@@ -35,18 +35,20 @@
       ]
     },
     {
-      "id": "gemma-4",
+      "id": "mcp-adk",
       "order": 2,
-      "title": "Domina Gemma 4: guía práctica para desarrolladores",
+      "title": "Construye tu primer servidor MCP con Google ADK",
       "speakerIds": [
-        "david-jaimes"
+        "kevin-bravo"
       ],
-      "format": "charla",
+      "format": "workshop",
       "start": "10:00",
-      "durationMinutes": 40,
+      "durationMinutes": 90,
       "topics": [
-        "IA"
-      ]
+        "IA",
+        "Agentes"
+      ],
+      "credits": true
     },
     {
       "id": "android-unicalendar",
@@ -56,8 +58,8 @@
         "josue-guedez"
       ],
       "format": "charla",
-      "start": "11:00",
-      "durationMinutes": 45,
+      "start": "11:30",
+      "durationMinutes": 60,
       "topics": [
         "Mobile"
       ]
@@ -70,8 +72,8 @@
         "anthony-pena"
       ],
       "format": "charla",
-      "start": "12:00",
-      "durationMinutes": 30,
+      "start": "12:30",
+      "durationMinutes": 60,
       "topics": [
         "IA",
         "Herramientas"
@@ -85,8 +87,8 @@
         "santiago-ramirez"
       ],
       "format": "charla",
-      "start": "13:00",
-      "durationMinutes": 40,
+      "start": "13:30",
+      "durationMinutes": 45,
       "topics": [
         "Arquitectura",
         "Backend"
@@ -100,7 +102,7 @@
         "andre-izarra"
       ],
       "format": "charla",
-      "start": "14:00",
+      "start": "14:15",
       "durationMinutes": 45,
       "topics": [
         "IA",
@@ -108,20 +110,18 @@
       ]
     },
     {
-      "id": "mcp-adk",
+      "id": "gemma-4",
       "order": 7,
-      "title": "Construye tu primer servidor MCP con Google ADK",
+      "title": "Domina Gemma 4: guía práctica para desarrolladores",
       "speakerIds": [
-        "kevin-bravo"
+        "david-jaimes"
       ],
-      "format": "workshop",
+      "format": "charla",
       "start": "15:00",
-      "durationMinutes": 90,
+      "durationMinutes": 45,
       "topics": [
-        "IA",
-        "Agentes"
-      ],
-      "credits": true
+        "IA"
+      ]
     },
     {
       "id": "flutter-multiplataforma",
@@ -131,8 +131,8 @@
         "paulo-riveiro"
       ],
       "format": "workshop",
-      "start": "16:30",
-      "durationMinutes": 50,
+      "start": "15:45",
+      "durationMinutes": 75,
       "topics": [
         "Mobile",
         "Backend"
