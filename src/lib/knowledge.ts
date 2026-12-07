@@ -110,6 +110,7 @@ function demoEntries(c: SiteContent): Entry[] {
   });
   add(`La sede es el ${c.venue.name}, ${c.venue.building}, ${c.venue.institution}. Dirección: ${c.venue.address}.`, "donde lugar ubicacion llegar");
   c.venue.notes.forEach((n) => add(n, "sede"));
+  add(c.venue.access ? `Indicaciones de acceso: ${c.venue.access}` : "Las indicaciones de acceso a la sede están por confirmar.", "acceso entrar llegar indicaciones sede");
   add(`${c.community.about} ${c.community.mission}`, "comunidad gdg");
   add(
     `El equipo organizador de ${e.organizer}: ${c.community.organizers.map((o) => `${o.name} (${who(o)})`).join("; ")}.`,
