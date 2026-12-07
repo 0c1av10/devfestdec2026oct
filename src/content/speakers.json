@@ -1,6 +1,6 @@
 {
   "speakers": [
-    { "id": "yaskelly-yedra", "name": "Yaskelly Yedra", "role": "Organizer, GDG Caracas", "company": "AIT Smart Solutions CA", "photo": null, "bio": null, "links": [] },
+    { "id": "yaskelly-yedra", "name": "Yaskelly Yedra", "role": "Organizer, GDG Caracas", "company": "AIT Smart Solutions CA", "photo": "/speakers/yaskelly-yedra.webp", "bio": null, "links": [] },
     { "id": "paulo-riveiro", "name": "Paulo Riveiro", "role": "Full Stack Engineer · Founder", "company": "VeirosTech", "photo": "/speakers/paulo-riveiro.webp", "bio": null, "links": [] },
     { "id": "david-jaimes", "name": "David Jose Jaimes Henriquez", "role": "Campus Expert", "company": "GitHub Education", "photo": "/speakers/david-jaimes.webp", "bio": null, "links": [] },
     { "id": "anthony-pena", "name": "Anthony Peña", "role": "Cofundador", "company": "malla.lat", "photo": "/speakers/anthony-pena.webp", "bio": null, "links": [] },

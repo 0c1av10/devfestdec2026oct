@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { pageMetadata } from "@/lib/site";
 import { getContent } from "@/lib/content";
 import { formatTime } from "@/lib/time";
@@ -29,6 +30,22 @@ export default async function AgendaPage() {
         </aside>
         <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={c.event} venue={c.venue} />
       </div>
+      <section aria-labelledby="agenda-oficial" className="container-x mt-16">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="agenda-oficial" className="text-2xl font-medium">Agenda oficial</h2>
+          <a href="/agenda/agenda-devfest-caracas-2026.png" download className="btn btn-ghost !min-h-11 text-sm">
+            Descargar imagen (PNG)
+          </a>
+        </div>
+        <Image
+          src="/agenda/agenda-devfest-caracas-2026.webp"
+          alt={`Agenda de ${c.event.name}, ${c.event.dateLabel}, de 9:00 a. m. a 5:15 p. m.: bienvenida, 8 charlas y workshops, y cierre.`}
+          width={2100}
+          height={1190}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          className="h-auto w-full rounded-3xl border-2 border-ink"
+        />
+      </section>
     </>
   );
 }
