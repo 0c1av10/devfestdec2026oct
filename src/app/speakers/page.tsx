@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
+import Image from "next/image";
 import { getContent, sessionsBySpeaker } from "@/lib/content";
 import { PageHead } from "@/components/PageHead";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
@@ -48,6 +49,24 @@ export default async function SpeakersPage() {
           </li>
         ))}
       </ul>
+      <section aria-labelledby="facilitadores" className="container-x mt-20">
+        <h2 id="facilitadores" className="mb-6 text-4xl font-medium tracking-tight">
+          Facilitadores
+        </h2>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {c.community.facilitators.map((f) => (
+            <li key={f.name} className="flex items-center gap-4 rounded-[28px] border-2 border-ink bg-white p-4">
+              <div className="relative size-20 shrink-0 overflow-hidden rounded-full border-2 border-ink bg-butter">
+                {f.photo ? <Image src={f.photo} alt={`Foto de ${f.name}`} fill sizes="80px" className="object-cover" /> : null}
+              </div>
+              <div>
+                <p className="font-medium leading-snug">{f.name}</p>
+                <p className="text-sm text-muted">{[f.role, f.company].filter(Boolean).join(" · ")}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

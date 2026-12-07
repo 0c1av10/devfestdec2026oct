@@ -19,6 +19,7 @@ Fuente: paquete `DevFest_Web_Assets` entregado por la organización y GDG Caraca
 | `public/speakers/david-jaimes.webp` | Avatar del speaker en la página oficial del evento en gdg.community.dev (360×360) | WebP 3:4 | Speakers, agenda |
 | `public/speakers/yaskelly-yedra.webp` | Foto enviada por la organización (chat, 2026-12-07) | WebP recortado 3:4 | Speakers, agenda |
 | `public/agenda/agenda-devfest-caracas-2026.{png,webp}` | Agenda oficial publicada en gdg.community.dev (2100×1190) | PNG original + WebP | Agenda |
+| `public/facilitators/*.webp` | Avatares de la sección Facilitators de la página oficial del evento en gdg.community.dev | WebP cuadrado | Speakers |
 | `src/fonts/GoogleSansFlex-latin.woff2` | Google Fonts | Subset latin | Tipografía principal |
 
 Las llaves `{ }` del componente `Brace` usan los trazados exactos del sticker oficial.
