@@ -59,12 +59,8 @@ export function Assistant() {
     <section aria-label="Conversación con DevFest AI" className="frame bg-white">
       {mode === null ? (
         <p className="border-b-2 border-ink px-5 py-3 text-sm text-muted">Conectando…</p>
-      ) : mode === "demo" ? (
-        <p role="note" className="border-b-2 border-ink bg-butter px-5 py-3 text-sm">
-          <strong>Modo demostración.</strong> Gemini aún no está conectado: las respuestas salen de una búsqueda local en los datos publicados del evento, sin IA generativa.
-        </p>
       ) : (
-        <p className="border-b-2 border-ink bg-sky px-5 py-3 text-sm">Responde con Gemini usando solo la información publicada del evento.</p>
+        <p className="border-b-2 border-ink bg-sky px-5 py-3 text-sm">Responde usando solo la información publicada del evento.</p>
       )}
       <ol ref={listRef} className="grid max-h-[60vh] min-h-64 gap-3 overflow-y-auto p-5" aria-live="polite">
         {messages.length === 0 ? (

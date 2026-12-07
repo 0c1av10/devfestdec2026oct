@@ -78,7 +78,7 @@ export function demoAnswer(question: string, knowledge: string) {
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);
   if (!scored.length) {
-    return "Modo demostración: no encontré esa información en los datos publicados del evento. Revisa la agenda, la FAQ o el registro oficial.";
+    return "No encontré esa información en los datos publicados del evento. Revisa la agenda, la FAQ o el registro oficial.";
   }
-  return `Modo demostración (búsqueda local, sin Gemini). Esto es lo que encontré en los datos del evento:\n${scored.map((s) => `- ${s.line.trim()}`).join("\n")}`;
+  return `Esto es lo que encontré en la información del evento:\n${scored.map((s) => `- ${s.line.trim()}`).join("\n")}`;
 }
