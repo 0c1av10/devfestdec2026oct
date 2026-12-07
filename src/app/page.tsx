@@ -1,3 +1,4 @@
+import { GdgLogo } from "@/components/GdgLogo";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content";
@@ -72,6 +73,9 @@ export default async function Home() {
         <div aria-hidden="true" className="absolute -bottom-20 -left-16 size-56 rotate-12 rounded-[48px] bg-butter/70" />
         <div className="container-x relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center">
           <div className="space-y-8">
+            <p className="sc-up" style={{ ["--d" as string]: "0s" }}>
+              <GdgLogo inline chapter="Caracas" />
+            </p>
             <h1 className="sc-up flex flex-wrap items-center gap-x-5 gap-y-4" style={{ ["--d" as string]: "0s" }}>
               <span className="sr-only">DevFest Caracas 2026</span>
               <span aria-hidden="true">
