@@ -1,5 +1,5 @@
 import type { SiteContent } from "./types";
-import { formatDuration, formatTime } from "./time";
+import { addMinutes, formatDuration, formatTime } from "./time";
 
 /** Plain-text knowledge base built only from the validated JSON content. */
 export function buildKnowledge(c: SiteContent) {
@@ -91,11 +91,16 @@ function demoEntries(c: SiteContent): Entry[] {
   c.agenda.sessions.forEach((s) => {
     const names = s.speakerIds.map((id) => c.speakers.find((x) => x.id === id)?.name ?? id).join(" y ");
     const kind = s.format === "workshop" ? "el workshop" : "la charla";
-    const time = s.start ? `a las ${formatTime(s.start)}` : "en un horario por confirmar";
-    const dur = s.durationMinutes ? `, con una duración de ${formatDuration(s.durationMinutes)}` : "";
+    const time =
+      s.start && s.durationMinutes
+        ? `de ${formatTime(s.start)} a ${formatTime(addMinutes(s.start, s.durationMinutes))}`
+        : s.start
+          ? `a las ${formatTime(s.start)}`
+          : "en un horario por confirmar";
+    const dur = s.durationMinutes ? ` (${formatDuration(s.durationMinutes)})` : "";
     add(
       `${names} presenta ${kind} "${s.title}" ${time}${dur}.${s.credits ? " Incluye créditos." : ""}`,
-      `${s.topics.join(" ")} ${s.format} sesion agenda`,
+      `${s.topics.join(" ")} ${s.format === "workshop" ? "workshop taller" : "charla ponencia"} sesion agenda empieza termina`,
       true,
     );
   });
