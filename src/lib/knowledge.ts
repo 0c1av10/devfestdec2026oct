@@ -111,7 +111,10 @@ function demoEntries(c: SiteContent): Entry[] {
   add(`La sede es el ${c.venue.name}, ${c.venue.building}, ${c.venue.institution}. Dirección: ${c.venue.address}.`, "donde lugar ubicacion llegar");
   c.venue.notes.forEach((n) => add(n, "sede"));
   add(`${c.community.about} ${c.community.mission}`, "comunidad gdg");
-  c.community.organizers.forEach((o) => add(`${o.name} forma parte del equipo organizador (${who(o)}).`, "organizador organizadores"));
+  add(
+    `El equipo organizador de ${e.organizer}: ${c.community.organizers.map((o) => `${o.name} (${who(o)})`).join("; ")}.`,
+    "organizador organizadores equipo",
+  );
   c.community.facilitators.forEach((f) =>
     add(`${f.name} es parte del equipo de facilitadores (${who(f)}).${f.bio ? ` ${brief(f.bio)}` : ""}`, "facilitador facilitadores facilitadora", false, `${f.name} ${who(f)}`),
   );
