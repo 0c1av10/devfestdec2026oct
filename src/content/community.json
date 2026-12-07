@@ -52,19 +52,22 @@
       "name": "Octavio Andrés Caamaño Fuentes",
       "role": "Automatizaciones",
       "company": "Athena",
-      "photo": "/facilitators/octavio-caamano.webp"
+      "photo": "/facilitators/octavio-caamano.webp",
+      "bio": "Soy desarrollador y fundador de Agencia Athena, donde construyo agentes de IA para WhatsApp que atienden clientes de pymes venezolanas. También desarrollo sitios web y estudio Ciencias de la Computación en University of the people. Hablo español, inglés y mandarín (HSK 3). Me interesa la IA agéntica, el desarrollo web y construir comunidad tecnológica en Venezuela."
     },
     {
       "name": "Emilys Dominguez",
       "role": "Web Designer",
       "company": "Freelancer",
-      "photo": "/facilitators/emilys-dominguez.webp"
+      "photo": "/facilitators/emilys-dominguez.webp",
+      "bio": "Diseñadora y maquetadora web con más de 3 años de experiencia, certificada como WomenCISO por el Instituto Tecnológico Autónomo de México (ITAM) y graduada durante tres generaciones del programa Ciberseguridad e Inteligencia Artificial para Mujeres. Actualmente curso Ingeniería en Inteligencia Artificial en la Universidad Nacional de las Ciencias Dr. Humberto Fernández-Morán y realizo una transición profesional hacia el área de ciberseguridad como Analista SOC (Centro de Operaciones de Seguridad). Complemento mi perfil técnico con labor voluntaria en comunidades como Data Science FEM, Venezolanas in Tech y WomenCISO —donde soy embajadora en Venezuela—, además de haber creado el segmento Cybersecurity Talks en Women Techmakers Chile con el propósito de promover conocimientos en ciberseguridad e inteligencia artificial y contribuir a cerrar la creciente brecha de talento que demanda el sector. Con estas iniciativas busco impulsar el intercambio de conocimiento, la divulgación técnica, el fortalecimiento de redes profesionales y la reducción de la brecha de género en tecnología."
     },
     {
       "name": "Andres Sanoja",
       "role": "Profesor e Investigador",
       "company": "Universidad Central de Venezuela (UCV)",
-      "photo": "/facilitators/andres-sanoja.webp"
+      "photo": "/facilitators/andres-sanoja.webp",
+      "bio": "Dr. Andrés Fernando Sanoja Vargas holds a PhD in Computer Science from Sorbonne University (Paris 6 - LIP6), as well as a Master of Science and a Bachelor's Degree in Computer Science from Universidad Central de Venezuela (UCV). He currently serves as the Director of the School of Computer Science, Has been Coordinator of the Graduate Program in Computer Science, and Head of the Parallel and Distributed Computing Center at UCV. Additionally, he is a part-time Tenured Professor at Universidad Metropolitana de Caracas (UNIMET) and a Visiting Professor at Sorbonne University. His research and specialization fields include Data Science, Distributed Systems, Data Sonification, Web Page Segmentation, and Web Archiving."
     }
   ],
   "sponsors": [],

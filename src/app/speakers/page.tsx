@@ -23,7 +23,7 @@ export default async function SpeakersPage() {
             <div className="space-y-3 p-3">
               <h2 className="text-2xl font-medium">{s.name}</h2>
               <p className="text-muted">{[s.role, s.company].filter(Boolean).join(" · ") || <Pending>Cargo por confirmar</Pending>}</p>
-              {s.bio ? <p>{s.bio}</p> : <Pending>Biografía por confirmar</Pending>}
+              {s.bio ? <p className="whitespace-pre-line">{s.bio}</p> : <Pending>Biografía por confirmar</Pending>}
               <ul className="grid gap-2 border-t-2 border-dashed border-ink/30 pt-3">
                 {sessionsBySpeaker(c, s.id).map((ses) => (
                   <li key={ses.id}>
@@ -55,14 +55,17 @@ export default async function SpeakersPage() {
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {c.community.facilitators.map((f) => (
-            <li key={f.name} className="flex items-center gap-4 rounded-[28px] border-2 border-ink bg-white p-4">
-              <div className="relative size-20 shrink-0 overflow-hidden rounded-full border-2 border-ink bg-butter">
-                {f.photo ? <Image src={f.photo} alt={`Foto de ${f.name}`} fill sizes="80px" className="object-cover" /> : null}
+            <li key={f.name} className="space-y-4 rounded-[28px] border-2 border-ink bg-white p-4">
+              <div className="flex items-center gap-4">
+                <div className="relative size-20 shrink-0 overflow-hidden rounded-full border-2 border-ink bg-butter">
+                  {f.photo ? <Image src={f.photo} alt={`Foto de ${f.name}`} fill sizes="80px" className="object-cover" /> : null}
+                </div>
+                <div>
+                  <p className="font-medium leading-snug">{f.name}</p>
+                  <p className="text-sm text-muted">{[f.role, f.company].filter(Boolean).join(" · ")}</p>
+                </div>
               </div>
-              <div>
-                <p className="font-medium leading-snug">{f.name}</p>
-                <p className="text-sm text-muted">{[f.role, f.company].filter(Boolean).join(" · ")}</p>
-              </div>
+              {f.bio ? <p className="whitespace-pre-line text-sm">{f.bio}</p> : <Pending>Biografía por confirmar</Pending>}
             </li>
           ))}
         </ul>

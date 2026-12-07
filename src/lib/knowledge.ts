@@ -29,7 +29,7 @@ export function buildKnowledge(c: SiteContent) {
   lines.push(`Indicaciones de acceso: ${c.venue.access ?? "por confirmar"}.`);
   lines.push(`\nCOMUNIDAD: ${c.community.about} Misión: ${c.community.mission}`);
   lines.push(`Organizadores: ${c.community.organizers.map((o) => `${o.name} (${o.role})`).join("; ")}.`);
-  lines.push(`Facilitadores: ${c.community.facilitators.map((f) => `${f.name} (${[f.role, f.company].filter(Boolean).join(", ")})`).join("; ")}.`);
+  lines.push(`Facilitadores: ${c.community.facilitators.map((f) => `${f.name} (${[f.role, f.company].filter(Boolean).join(", ")}). Biografía: ${f.bio ?? "por confirmar"}`).join("; ")}.`);
   lines.push(`Patrocinadores: ${c.community.sponsors.length ? c.community.sponsors.map((s) => s.name).join(", ") : "por confirmar"}.`);
   c.community.links.forEach((l) => lines.push(`Enlace: ${l.label} — ${l.url}`));
   lines.push("\nFAQ:");

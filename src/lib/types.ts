@@ -88,6 +88,7 @@ export interface Facilitator {
   role: string;
   company: string | null;
   photo: string | null;
+  bio: string | null;
 }
 
 export interface Community {
