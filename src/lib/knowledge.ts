@@ -241,8 +241,14 @@ export function demoAnswer(question: string, c: SiteContent) {
     return "No tengo ese dato en la información publicada del evento. Puedes revisar la agenda, las preguntas frecuentes o la página de registro oficial.";
   }
   // A single person, or a hit found only in a biography, answers with the full biography.
+  const onePerson = best.filter((s) => s.e.secondary).length === 1;
   const say = ({ e, inBio }: (typeof best)[number]) =>
-    e.secondary && (inBio || best.length === 1) ? e.text.replace(brief(e.secondary), e.secondary.replace(/\s+/g, " ").trim()) : e.text;
+    e.secondary && (inBio || onePerson)
+      ? e.text.replace(
+          brief(e.secondary),
+          e.secondary.replace(/\s+/g, " ").trim(),
+        )
+      : e.text;
   if (best.length === 1) return say(best[0]);
   return `Esto es lo que encontré:\n${best.map((s) => `- ${say(s)}`).join("\n")}`;
 }
