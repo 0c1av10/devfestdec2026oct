@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="mt-24 border-t-2 border-ink bg-white">
       <div className="container-x grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr]">
         <div className="space-y-4">
-          <GdgLogo />
+          <GdgLogo inline chapter="Caracas" />
           <p className="max-w-sm text-sm text-muted">{community.disclaimer}</p>
         </div>
         <div className="space-y-3">
