@@ -77,12 +77,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Escribe una pregunta." }, { status: 400 });
   }
 
-  const knowledge = buildKnowledge(await getContent());
+  const content = await getContent();
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    return NextResponse.json({ mode: "demo", text: demoAnswer(last.text, knowledge) });
+    return NextResponse.json({ mode: "demo", text: demoAnswer(last.text, content) });
   }
+  const knowledge = buildKnowledge(content);
 
   try {
     const ai = new GoogleGenAI({ apiKey });
