@@ -83,12 +83,20 @@ export interface Sponsor {
   url: string;
 }
 
+export interface Facilitator {
+  name: string;
+  role: string;
+  company: string | null;
+  photo: string | null;
+}
+
 export interface Community {
   name: string;
   about: string;
   mission: string;
   initiatives: string[];
   organizers: Organizer[];
+  facilitators: Facilitator[];
   sponsors: Sponsor[];
   links: Link[];
   disclaimer: string;
