@@ -1,5 +1,6 @@
 import type { SiteContent } from "./types";
 import { addMinutes, formatDuration, formatTime } from "./time";
+import { brief } from "./text";
 
 /** Plain-text knowledge base built only from the validated JSON content. */
 export function buildKnowledge(c: SiteContent) {
@@ -89,14 +90,6 @@ type Entry = {
 };
 
 const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-
-function brief(bio: string, max = 320) {
-  const flat = bio.replace(/\s+/g, " ").trim();
-  if (flat.length <= max) return flat;
-  const cut = flat.slice(0, max);
-  const end = cut.lastIndexOf(". ");
-  return end > 80 ? cut.slice(0, end + 1) : `${cut.trimEnd()}…`;
-}
 
 const who = (p: { role: string | null; company: string | null }) =>
   p.role && p.company
