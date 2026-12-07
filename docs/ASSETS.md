@@ -16,6 +16,7 @@ Fuente: paquete `DevFest_Web_Assets` entregado por la organización y GDG Caraca
 | `public/speakers/paulo-riveiro.webp` | Foto enviada por la organización (chat, 2026-12-07) | WebP recortado 3:4 | Speakers, agenda |
 | `public/speakers/kevin-bravo.webp` | Foto enviada por la organización (chat, 2026-12-07) | WebP recortado 3:4 | Speakers, agenda |
 | `public/speakers/josue-guedez.webp` | Foto enviada por la organización (chat, 2026-12-07) | WebP 3:4 | Speakers, agenda |
+| `public/speakers/david-jaimes.webp` | Avatar del speaker en la página oficial del evento en gdg.community.dev (360×360) | WebP 3:4 | Speakers, agenda |
 | `src/fonts/GoogleSansFlex-latin.woff2` | Google Fonts | Subset latin | Tipografía principal |
 
 Las llaves `{ }` del componente `Brace` usan los trazados exactos del sticker oficial.
