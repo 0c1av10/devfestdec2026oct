@@ -230,10 +230,8 @@ export function demoAnswer(question: string, c: SiteContent) {
               : 0),
         0,
       );
-      return {
-        text: e.text,
-        score: score ? score + (e.session ? 0.01 : 0) : 0,
-      };
+      const inBio = q.some((w) => !matches(e.lt, w) && matches(e.st, w));
+      return { e, inBio, score: score ? score + (e.session ? 0.01 : 0) : 0 };
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);
@@ -242,6 +240,9 @@ export function demoAnswer(question: string, c: SiteContent) {
   if (!best.length) {
     return "No tengo ese dato en la información publicada del evento. Puedes revisar la agenda, las preguntas frecuentes o la página de registro oficial.";
   }
-  if (best.length === 1) return best[0].text;
-  return `Esto es lo que encontré:\n${best.map((s) => `- ${s.text}`).join("\n")}`;
+  // A single person, or a hit found only in a biography, answers with the full biography.
+  const say = ({ e, inBio }: (typeof best)[number]) =>
+    e.secondary && (inBio || best.length === 1) ? e.text.replace(brief(e.secondary), e.secondary.replace(/\s+/g, " ").trim()) : e.text;
+  if (best.length === 1) return say(best[0]);
+  return `Esto es lo que encontré:\n${best.map((s) => `- ${say(s)}`).join("\n")}`;
 }
