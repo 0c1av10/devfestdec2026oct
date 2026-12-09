@@ -1,0 +1,7 @@
+# Override para el backend de desarrollo (App Hosting environment "dev").
+runConfig:
+  maxInstances: 1
+env:
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://dev.devfest.gdgcaracas.org # por confirmar
+    availability: [BUILD, RUNTIME]
