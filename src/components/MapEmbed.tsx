@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 
-export function MapEmbed({ query, title }: { query: string; title: string }) {
-  const [load, setLoad] = useState(false);
+export function MapEmbed({ query, title, auto = false, className }: { query: string; title: string; auto?: boolean; className?: string }) {
+  const [load, setLoad] = useState(auto);
   const q = encodeURIComponent(query);
   return (
-    <div className="frame relative aspect-[4/3] bg-sky sm:aspect-[16/10]">
+    <div className={className ?? "frame relative aspect-[4/3] bg-sky sm:aspect-[16/10]"}>
       {load ? (
         <iframe
           title={`Mapa: ${title}`}
