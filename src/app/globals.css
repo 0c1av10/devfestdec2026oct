@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f0f0f0;
+  --color-card: #fbfbfa;
+  --color-ink: #1c1d1d;
+  --color-muted: #55595c;
+  --color-line: #1c1d1d;
+  --color-g-red: #eb4435;
+  --color-g-blue: #557dbf;
+  --color-g-green: #32a852;
+  --color-g-yellow: #f8ac19;
+  --color-mint: #cfe7cb;
+  --color-sky: #c3e8f4;
+  --color-cyan: #b8eef8;
+  --color-blush: #f9d9d8;
+  --color-pink: #ff73b0;
+  --color-butter: #fee5a4;
+  --color-lime: #00de5d;
+  --color-orange: #ffa700;
+  --color-link: #1a56b8;
+  --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-google-sans-code), ui-monospace, monospace;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+  }
+  ::selection {
+    background: var(--color-cyan);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-g-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--color-ink);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-ghost {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    padding: 0.15rem 0.9rem;
+    background: #fff;
+  }
+  .container-x {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  .frame {
+    border: 2px solid var(--color-ink);
+    border-radius: 28px;
+    overflow: hidden;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+}
+
+/* Single Google-colored cursor on precise pointers; CursorColor rotates html[data-cursor]. */
+@media (pointer: fine) {
+  html {
+    --cur: url("/cursor-blue.svg");
+    --cur-pointer: url("/cursor-blue-pointer.svg");
+    cursor: var(--cur) 3 2, auto;
+  }
+  html[data-cursor="red"] {
+    --cur: url("/cursor-red.svg");
+    --cur-pointer: url("/cursor-red-pointer.svg");
+  }
+  html[data-cursor="yellow"] {
+    --cur: url("/cursor-yellow.svg");
+    --cur-pointer: url("/cursor-yellow-pointer.svg");
+  }
+  html[data-cursor="green"] {
+    --cur: url("/cursor-green.svg");
+    --cur-pointer: url("/cursor-green-pointer.svg");
+  }
+  a,
+  button,
+  summary,
+  label,
+  select,
+  [role="button"] {
+    cursor: var(--cur-pointer) 3 2, pointer;
+  }
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="submit"], [type="button"]),
+  textarea {
+    cursor: text;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Home hero: staggered entrances, slow zoom and marquees. */
+.sc-up {
+  animation: sc-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+.sc-rail {
+  position: relative;
+  padding-left: 1rem;
+  animation: sc-rail 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+.sc-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-g-yellow);
+  transform-origin: top;
+  animation: sc-rule 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0s) + 0.15s) both;
+}
+.sc-zoom {
+  animation: sc-zoom 14s ease-out both;
+}
+html[data-intro="play"] .sc-up,
+html[data-intro="play"] .sc-rail {
+  animation-delay: calc(var(--d, 0s) + 2s);
+}
+html[data-intro="play"] .sc-rail::before {
+  animation-delay: calc(var(--d, 0s) + 2.15s);
+}
+html[data-intro="play"] .sc-zoom {
+  animation-delay: 1.8s;
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: sc-marquee var(--dur, 28s) linear infinite;
+}
+.marquee-wrap:hover .marquee,
+.marquee-wrap:focus-within .marquee,
+html[data-marquee="paused"] .marquee {
+  animation-play-state: paused;
+}
+@keyframes sc-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes sc-rail {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes sc-rule {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sc-zoom {
+  from {
+    transform: scale(1.04);
+  }
+}
+@keyframes sc-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-wrap .marquee {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-wrap ul {
+    flex-shrink: 1;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+  .marquee-dup,
+  .marquee-toggle {
+    display: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Home logo intro: shown only when the boot script sets html[data-intro="play"]. */
+.intro {
+  display: none;
+}
+html[data-intro="play"] .intro {
+  display: flex;
+  animation: intro-overlay 2.4s ease-in forwards;
+}
+html[data-intro="play"] .intro-logo {
+  animation: intro-logo 0.9s ease-out both;
+}
+html[data-intro="play"] .intro-dot {
+  animation: intro-dot 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.intro-dot--stripe {
+  background: repeating-linear-gradient(-45deg, #fbbc05 0 3px, transparent 3px 9px);
+}
+.intro-dot--half {
+  clip-path: inset(0 50% 0 0);
+}
+@keyframes intro-overlay {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes intro-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes intro-dot {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}

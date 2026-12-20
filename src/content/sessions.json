@@ -1,0 +1,143 @@
+{
+  "status": "actualizada",
+  "note": "Horarios y duraciones publicados por la organización. Pueden cambiar el día del evento.",
+  "blocks": [
+    {
+      "start": "09:00",
+      "end": "09:15",
+      "label": "Bienvenida y apertura · Equipo GDG Caracas"
+    },
+    {
+      "start": "09:15",
+      "end": "17:00",
+      "label": "Charlas técnicas y workshops"
+    },
+    {
+      "start": "17:00",
+      "end": "17:15",
+      "label": "Cierre y agradecimientos · Equipo GDG Caracas"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "tpus",
+      "order": 1,
+      "title": "Computación acelerada para IA: introducción a las TPUs",
+      "speakerIds": [
+        "yaskelly-yedra"
+      ],
+      "format": "charla",
+      "start": "09:15",
+      "durationMinutes": 45,
+      "topics": [
+        "IA",
+        "Cloud"
+      ]
+    },
+    {
+      "id": "mcp-adk",
+      "order": 2,
+      "title": "Construye tu primer servidor MCP con Google ADK",
+      "speakerIds": [
+        "kevin-bravo"
+      ],
+      "format": "workshop",
+      "start": "10:00",
+      "durationMinutes": 90,
+      "topics": [
+        "IA",
+        "Agentes"
+      ],
+      "credits": true
+    },
+    {
+      "id": "android-unicalendar",
+      "order": 3,
+      "title": "¿Cómo crear una aplicación para Android con el ecosistema de Google? Caso de UniCalendar",
+      "speakerIds": [
+        "josue-guedez"
+      ],
+      "format": "charla",
+      "start": "11:30",
+      "durationMinutes": 60,
+      "topics": [
+        "Mobile"
+      ]
+    },
+    {
+      "id": "cerebro-antigravity",
+      "order": 4,
+      "title": "Un cerebro para todo el equipo: memoria compartida para programar con IA en Google Antigravity",
+      "speakerIds": [
+        "anthony-pena"
+      ],
+      "format": "charla",
+      "start": "12:30",
+      "durationMinutes": 60,
+      "topics": [
+        "IA",
+        "Herramientas"
+      ]
+    },
+    {
+      "id": "local-first-crdts",
+      "order": 5,
+      "title": "Local-First y CRDTs: aplicaciones que no se detienen cuando falla la red",
+      "speakerIds": [
+        "santiago-ramirez"
+      ],
+      "format": "charla",
+      "start": "13:30",
+      "durationMinutes": 45,
+      "topics": [
+        "Arquitectura",
+        "Backend"
+      ]
+    },
+    {
+      "id": "filesystem-llms",
+      "order": 6,
+      "title": "Sistema de archivos como arquitectura para LLMs",
+      "speakerIds": [
+        "andre-izarra"
+      ],
+      "format": "charla",
+      "start": "14:15",
+      "durationMinutes": 45,
+      "topics": [
+        "IA",
+        "Arquitectura"
+      ]
+    },
+    {
+      "id": "gemma-4",
+      "order": 7,
+      "title": "Domina Gemma 4: guía práctica para desarrolladores",
+      "speakerIds": [
+        "david-jaimes"
+      ],
+      "format": "charla",
+      "start": "15:00",
+      "durationMinutes": 45,
+      "topics": [
+        "IA"
+      ]
+    },
+    {
+      "id": "flutter-multiplataforma",
+      "order": 8,
+      "title": "Crea una aplicación multiplataforma con Flutter y un servidor",
+      "speakerIds": [
+        "paulo-riveiro"
+      ],
+      "format": "workshop",
+      "start": "15:45",
+      "durationMinutes": 75,
+      "topics": [
+        "Mobile",
+        "Backend"
+      ],
+      "credits": true
+    }
+  ]
+}
