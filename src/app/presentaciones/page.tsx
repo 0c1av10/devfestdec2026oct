@@ -20,7 +20,7 @@ export default async function PresentacionesPage() {
       <PageHead title="Presentaciones" lead={presentations.intro} titleClassName="text-4xl sm:text-6xl lg:text-7xl" />
       <div className="container-x">
         {video ? (
-          <section aria-labelledby="video-conferencia" className="mb-14">
+          <section aria-labelledby="video-conferencia" className="mb-16">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
               <h2 id="video-conferencia" className="text-3xl font-medium tracking-tight sm:text-4xl">
                 El video de la conferencia
@@ -28,17 +28,11 @@ export default async function PresentacionesPage() {
               <span className="pill font-mono text-xs uppercase tracking-wide">{video.channel}</span>
             </div>
             <VideoEmbed id={video.id} title={video.title} poster={video.poster} />
-            <p className="mt-4 text-sm text-muted">
-              <a href={video.url} target="_blank" rel="noopener" className="font-medium text-link underline underline-offset-4">
-                {video.title}
-              </a>{" "}
-              en YouTube. Se carga solo cuando pulsas reproducir.
-            </p>
           </section>
         ) : null}
         <p className="mb-8">
           <span className="pill font-mono text-sm">
-            {presentations.items.length} disponibles · {presentations.pending.length} por subir
+            {presentations.items.length} disponibles
           </span>
         </p>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
