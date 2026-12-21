@@ -35,14 +35,27 @@ export function PresentationCard({ p }: { p: Presentation }) {
         <h3 className="text-2xl font-medium">{p.name}</h3>
         <p className="text-muted">{p.role}</p>
         <p className="mt-1 font-medium leading-snug">{p.talk}</p>
-        <a
-          href={p.url}
-          target="_blank"
-          rel="noopener"
-          className="btn btn-primary mt-auto self-start !min-h-11 pt-2 text-sm"
-        >
-          Ver presentación <Arrow />
-        </a>
+        <div className="mt-auto flex flex-col items-start gap-1 pt-1">
+          <a href={p.url} target="_blank" rel="noopener" className="btn btn-primary !min-h-11 pt-2 text-sm">
+            Ver presentación <Arrow />
+          </a>
+          {p.videoUrl ? (
+          <a
+            href={p.videoUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Ver la charla de ${p.name} en el video, desde el minuto ${p.videoTime}`}
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-ink"
+          >
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Ver su charla · {p.videoTime}
+          </a>
+          ) : (
+            <span aria-hidden="true" className="h-4" />
+          )}
+        </div>
       </div>
     </li>
   );

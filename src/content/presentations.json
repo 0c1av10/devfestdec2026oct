@@ -16,7 +16,9 @@
       "talk": "Un cerebro para todo el equipo: memoria compartida para programar con IA en Google Antigravity",
       "format": "PDF",
       "cover": "/presentaciones/anthony-pena.webp",
-      "url": "https://drive.google.com/file/d/1c6mj8RRm7Uou3WPSAYjE9UBGUf7_BfiK/view"
+      "url": "https://drive.google.com/file/d/1c6mj8RRm7Uou3WPSAYjE9UBGUf7_BfiK/view",
+      "videoTime": "4:16:16",
+      "videoUrl": "https://youtu.be/wR-hyauJPww?t=15376"
     },
     {
       "id": "gabriel-rengifo",
@@ -36,7 +38,9 @@
       "talk": "Construye tu primer servidor MCP con Google ADK",
       "format": "PDF",
       "cover": "/presentaciones/kevin-bravo.webp",
-      "url": "https://drive.google.com/file/d/1gZktcQwJ8QG_qALcy5r63IB9ueEkM40T/view"
+      "url": "https://drive.google.com/file/d/1gZktcQwJ8QG_qALcy5r63IB9ueEkM40T/view",
+      "videoTime": "58:18",
+      "videoUrl": "https://youtu.be/wR-hyauJPww?t=3498"
     },
     {
       "id": "josue-guedez",
@@ -46,7 +50,9 @@
       "talk": "¿Cómo crear una aplicación para Android con el ecosistema de Google? Caso de UniCalendar",
       "format": "PDF",
       "cover": "/presentaciones/josue-guedez.webp",
-      "url": "https://drive.google.com/file/d/11ebiial61v0_jnV0uRBJQDRWkR37nkKa/view"
+      "url": "https://drive.google.com/file/d/11ebiial61v0_jnV0uRBJQDRWkR37nkKa/view",
+      "videoTime": "3:07:24",
+      "videoUrl": "https://youtu.be/wR-hyauJPww?t=11244"
     },
     {
       "id": "santiago-ramirez",
@@ -56,7 +62,9 @@
       "talk": "Local-First y CRDTs: aplicaciones que no se detienen cuando falla la red",
       "format": "Slides",
       "cover": "/presentaciones/santiago-ramirez.webp",
-      "url": "https://drive.google.com/file/d/1Tw3FSpZYIuuNtGtUP4zNZRdFrs6fxYiL/view"
+      "url": "https://drive.google.com/file/d/1Tw3FSpZYIuuNtGtUP4zNZRdFrs6fxYiL/view",
+      "videoTime": "5:14:21",
+      "videoUrl": "https://youtu.be/wR-hyauJPww?t=18861"
     },
     {
       "id": "andre-izarra",
@@ -66,7 +74,9 @@
       "talk": "Sistema de archivos como arquitectura para LLMs",
       "format": "Web",
       "cover": "/presentaciones/andre-izarra.webp",
-      "url": "/presentaciones/andre-izarra.html"
+      "url": "/presentaciones/andre-izarra.html",
+      "videoTime": "5:47:38",
+      "videoUrl": "https://youtu.be/wR-hyauJPww?t=20858"
     }
   ],
   "pending": [

@@ -121,6 +121,10 @@ export interface Presentation {
   format: PresentationFormat;
   cover: string;
   url: string;
+  /** Enlace al minuto exacto de la charla dentro del video del evento. */
+  videoUrl?: string;
+  /** Minuto visible en la tarjeta, por ejemplo "58:18". */
+  videoTime?: string;
 }
 
 export interface PendingPresentation {
