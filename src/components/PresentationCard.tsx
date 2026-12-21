@@ -3,7 +3,7 @@ import type { PendingPresentation, Presentation } from "@/lib/types";
 
 function Arrow() {
   return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -35,13 +35,8 @@ export function PresentationCard({ p }: { p: Presentation }) {
         <h3 className="text-2xl font-medium">{p.name}</h3>
         <p className="text-muted">{p.role}</p>
         <p className="mt-1 font-medium leading-snug">{p.talk}</p>
-        <div className="mt-auto flex flex-col items-start gap-1.5 pt-2">
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noopener"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-ink"
-          >
+        <div className="mt-auto flex w-full flex-col gap-2 pt-2">
+          <a href={p.url} target="_blank" rel="noopener" className="btn btn-ghost w-full !min-h-11 text-sm">
             Ver presentación <Arrow />
           </a>
           {p.videoUrl ? (
@@ -50,15 +45,15 @@ export function PresentationCard({ p }: { p: Presentation }) {
               target="_blank"
               rel="noopener"
               aria-label={`Ver la charla de ${p.name} en el video, desde el minuto ${p.videoTime}`}
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-muted underline decoration-dotted underline-offset-4 transition-colors hover:text-ink"
+              className="btn btn-ghost w-full !min-h-11 text-sm"
             >
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
               Ver su charla · {p.videoTime}
             </a>
           ) : (
-            <span aria-hidden="true" className="h-4" />
+            <span aria-hidden="true" className="h-11" />
           )}
         </div>
       </div>
