@@ -229,9 +229,6 @@ export default async function Home() {
           <a href={c.gallery.albumUrl} target="_blank" rel="noopener" className="btn btn-primary">
             Ver el álbum completo
           </a>
-          <a href={c.gallery.folderUrl} target="_blank" rel="noopener" className="btn btn-ghost">
-            Descargar las fotos
-          </a>
         </div>
         <p className="mt-4 text-sm text-muted">{c.gallery.note}</p>
       </section>

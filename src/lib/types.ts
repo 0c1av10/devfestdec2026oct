@@ -144,7 +144,6 @@ export interface GalleryPhoto {
 export interface Gallery {
   lead: string;
   albumUrl: string;
-  folderUrl: string;
   note: string;
   photos: GalleryPhoto[];
 }
