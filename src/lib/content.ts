@@ -4,7 +4,9 @@ import speakers from "@/content/speakers.json";
 import venue from "@/content/venue.json";
 import community from "@/content/community.json";
 import faq from "@/content/faq.json";
-import type { Agenda, Community, EventInfo, FaqItem, SiteContent, Speaker, Venue } from "./types";
+import presentations from "@/content/presentations.json";
+import gallery from "@/content/gallery.json";
+import type { Agenda, Community, EventInfo, FaqItem, Gallery, Presentations, SiteContent, Speaker, Venue } from "./types";
 
 /**
  * Single access point for event content. v1 reads the JSON files in src/content;
@@ -23,6 +25,8 @@ const jsonSource: ContentSource = {
       venue: venue as Venue,
       community: community as Community,
       faq: faq.items as FaqItem[],
+      presentations: presentations as Presentations,
+      gallery: gallery as Gallery,
     };
   },
 };

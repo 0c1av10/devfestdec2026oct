@@ -1,0 +1,16 @@
+{
+  "intro": "Las diapositivas de cada charla y workshop, para leerlas o repasarlas cuando quieras.",
+  "items": [
+    { "id": "anthony-pena", "sessionId": "cerebro-antigravity", "name": "Anthony Peña", "role": "Cofounder & COO · malla.lat", "talk": "Un cerebro para todo el equipo: memoria compartida para programar con IA en Google Antigravity", "format": "PDF", "cover": "/presentaciones/anthony-pena.webp", "url": "https://drive.google.com/file/d/1c6mj8RRm7Uou3WPSAYjE9UBGUf7_BfiK/view" },
+    { "id": "gabriel-rengifo", "sessionId": null, "name": "Gabriel Rengifo", "role": "AI Integration", "talk": "Workshop: lanza tu videojuego basado en la web con IA", "format": "PDF", "cover": "/presentaciones/gabriel-rengifo.webp", "url": "https://drive.google.com/file/d/18I4cRtSbAEjv7AdicyauJxfBqi5peBY6/view" },
+    { "id": "kevin-bravo", "sessionId": "mcp-adk", "name": "Kevin Bravo", "role": "Lead Engineer · Standard", "talk": "Construye tu primer servidor MCP con Google ADK", "format": "PDF", "cover": "/presentaciones/kevin-bravo.webp", "url": "https://drive.google.com/file/d/1gZktcQwJ8QG_qALcy5r63IB9ueEkM40T/view" },
+    { "id": "josue-guedez", "sessionId": "android-unicalendar", "name": "Josué Guedez", "role": "CEO & Lead Developer · UniCalendar", "talk": "¿Cómo crear una aplicación para Android con el ecosistema de Google? Caso de UniCalendar", "format": "PDF", "cover": "/presentaciones/josue-guedez.webp", "url": "https://drive.google.com/file/d/11ebiial61v0_jnV0uRBJQDRWkR37nkKa/view" },
+    { "id": "santiago-ramirez", "sessionId": "local-first-crdts", "name": "Santiago Ramírez", "role": "CTO · malla.lat", "talk": "Local-First y CRDTs: aplicaciones que no se detienen cuando falla la red", "format": "Slides", "cover": "/presentaciones/santiago-ramirez.webp", "url": "https://drive.google.com/file/d/1Tw3FSpZYIuuNtGtUP4zNZRdFrs6fxYiL/view" },
+    { "id": "andre-izarra", "sessionId": "filesystem-llms", "name": "André Izarra", "role": "Software Developer · Freelancer", "talk": "Sistema de archivos como arquitectura para LLMs", "format": "Web", "cover": "/presentaciones/andre-izarra.webp", "url": "/presentaciones/andre-izarra.html" }
+  ],
+  "pending": [
+    { "name": "David Jaimes", "role": "Campus Expert · GitHub Education", "talk": "Domina Gemma 4: guía práctica para desarrolladores" },
+    { "name": "Yaskelly Yedra", "role": "GDG Caracas Organizer · AIT Smart Solutions CA", "talk": "Computación acelerada para IA: introducción a las TPUs" },
+    { "name": "Octavio Caamaño", "role": "Automatizaciones · Athena", "talk": "Facilitador · GDG Caracas" }
+  ]
+}

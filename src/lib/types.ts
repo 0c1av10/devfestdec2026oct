@@ -110,6 +110,45 @@ export interface FaqItem {
   a: string;
 }
 
+export type PresentationFormat = "PDF" | "Slides" | "Web";
+
+export interface Presentation {
+  id: string;
+  sessionId: string | null;
+  name: string;
+  role: string;
+  talk: string;
+  format: PresentationFormat;
+  cover: string;
+  url: string;
+}
+
+export interface PendingPresentation {
+  name: string;
+  role: string;
+  talk: string;
+}
+
+export interface Presentations {
+  intro: string;
+  items: Presentation[];
+  pending: PendingPresentation[];
+}
+
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  big?: boolean;
+}
+
+export interface Gallery {
+  lead: string;
+  albumUrl: string;
+  folderUrl: string;
+  note: string;
+  photos: GalleryPhoto[];
+}
+
 export interface SiteContent {
   event: EventInfo;
   agenda: Agenda;
@@ -117,4 +156,6 @@ export interface SiteContent {
   venue: Venue;
   community: Community;
   faq: FaqItem[];
+  presentations: Presentations;
+  gallery: Gallery;
 }

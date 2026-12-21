@@ -7,6 +7,7 @@ export const SITE_URL =
 export const NAV = [
   { href: "/agenda", label: "Agenda" },
   { href: "/speakers", label: "Speakers" },
+  { href: "/presentaciones", label: "Presentaciones" },
   { href: "/sede", label: "Sede" },
   { href: "/comunidad", label: "Comunidad" },
   { href: "/faq", label: "FAQ" },

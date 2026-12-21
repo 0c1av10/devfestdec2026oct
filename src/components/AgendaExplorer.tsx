@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { Agenda, EventInfo, Speaker, Venue } from "@/lib/types";
+import type { Agenda, EventInfo, Presentation, Speaker, Venue } from "@/lib/types";
 import { eventCalendarUrl, sessionCalendarUrl } from "@/lib/calendar";
 import { addMinutes, formatDuration, formatTime } from "@/lib/time";
 import { Pending } from "./Pending";
@@ -26,10 +26,11 @@ interface Props {
   speakers: Speaker[];
   event: EventInfo;
   venue: Venue;
+  presentations?: Presentation[];
   limit?: number;
 }
 
-export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props) {
+export function AgendaExplorer({ agenda, speakers, event, venue, presentations, limit }: Props) {
   const topics = useMemo(() => Array.from(new Set(agenda.sessions.flatMap((s) => s.topics))).sort(), [agenda.sessions]);
   const [topic, setTopic] = useState<string | null>(null);
   const [format, setFormat] = useState<"charla" | "workshop" | null>(null);
@@ -79,6 +80,7 @@ export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props)
         {sessions.map((s) => {
           const people = s.speakerIds.map((id) => speakers.find((sp) => sp.id === id)).filter((x): x is Speaker => Boolean(x));
           const cal = sessionCalendarUrl(s, people, event, venue);
+          const deck = presentations?.find((p) => p.sessionId === s.id);
           return (
             <li key={s.id} className="reveal grid gap-4 rounded-[24px] border-2 border-ink bg-white p-5 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:p-6">
               <div className="flex items-center gap-3 sm:block">
@@ -123,6 +125,17 @@ export function AgendaExplorer({ agenda, speakers, event, venue, limit }: Props)
                   })}
                 </ul>
                 <p className="mt-2 font-mono text-xs text-muted">{s.topics.join(" · ")}</p>
+                {deck ? (
+                  <a
+                    href={deck.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-3 inline-flex items-center gap-1 text-sm text-link underline underline-offset-2"
+                  >
+                    Ver presentación
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : null}
               </div>
               <a
                 href={cal ?? wholeEvent}

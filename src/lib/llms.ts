@@ -9,6 +9,7 @@ export function buildLlmsTxt(c: SiteContent) {
   const pages: Record<string, string> = {
     "/agenda": "Agenda con horarios de charlas técnicas y workshops",
     "/speakers": "Speakers, cargos y sesiones",
+    "/presentaciones": "Diapositivas de las charlas y workshops, para leerlas",
     "/sede": "Sede, dirección y cómo llegar",
     "/comunidad": "GDG Caracas, organizadores y enlaces oficiales",
     "/faq": "Preguntas frecuentes: registro, costo, horario, laptop",

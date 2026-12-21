@@ -12,6 +12,7 @@ import { HeroIntro } from "@/components/HeroIntro";
 import { INTRO_BOOT } from "@/lib/intro";
 import { TechMarquee } from "@/components/TechMarquee";
 import { MapEmbed } from "@/components/MapEmbed";
+import { PresentationCard } from "@/components/PresentationCard";
 
 export default async function Home() {
   const c = await getContent();
@@ -157,7 +158,7 @@ export default async function Home() {
               Agenda completa
             </Link>
           </div>
-          <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={event} venue={venue} />
+          <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={event} venue={venue} presentations={c.presentations.items} />
         </div>
       </section>
 
@@ -181,6 +182,58 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="border-y-2 border-ink bg-white py-20">
+        <div className="container-x">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-4xl font-medium tracking-tight sm:text-5xl">Presentaciones</h2>
+            <Link href="/presentaciones" className="btn btn-ghost">
+              Ver todas las presentaciones
+            </Link>
+          </div>
+          <p className="mb-10 max-w-2xl text-lg text-muted">{c.presentations.intro}</p>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {c.presentations.items.map((p) => (
+              <PresentationCard key={p.id} p={p} />
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="galeria" className="container-x py-20">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="text-4xl font-medium tracking-tight sm:text-5xl">Galería</h2>
+          <span className="pill">11 de diciembre · UCV</span>
+        </div>
+        <p className="mb-10 max-w-2xl text-lg text-muted">{c.gallery.lead}</p>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {c.gallery.photos.map((ph) => (
+            <li
+              key={ph.src}
+              className={`relative overflow-hidden rounded-[18px] border-2 border-ink bg-card ${
+                ph.big ? "col-span-2 row-span-2" : "aspect-square"
+              }`}
+            >
+              <Image
+                src={ph.src}
+                alt={ph.alt}
+                fill
+                sizes={ph.big ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
+                className="object-cover"
+              />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href={c.gallery.albumUrl} target="_blank" rel="noopener" className="btn btn-primary">
+            Ver el álbum completo
+          </a>
+          <a href={c.gallery.folderUrl} target="_blank" rel="noopener" className="btn btn-ghost">
+            Descargar las fotos
+          </a>
+        </div>
+        <p className="mt-4 text-sm text-muted">{c.gallery.note}</p>
       </section>
 
       <section className="container-x">

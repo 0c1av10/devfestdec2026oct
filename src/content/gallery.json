@@ -1,0 +1,17 @@
+{
+  "lead": "Así se vivió el DevFest Caracas 2026.",
+  "albumUrl": "https://photos.google.com/share/AF1QipMtXc4kA9mfGMCDILM3t7JL0vvn3VMbSZz0LJXy_SJE6sXceMyU4RgBPA4bfdT3wQ?key=VkpNRXhXRks3ZGJjVDh5dHFnU1JScnVYWndsQUdn",
+  "folderUrl": "https://drive.google.com/drive/folders/1hH8Cbkdtj3hEeSkvKxkWMFIW_bNtKaKP",
+  "note": "Álbum público de Google Photos · también hay carpeta en Drive con los videos del día.",
+  "photos": [
+    { "src": "/galeria/01-grupal.webp", "alt": "Foto grupal del DevFest Caracas 2026 en el escenario del Auditorio Dr. Manuel Bemporad", "big": true },
+    { "src": "/galeria/02-escenario.webp", "alt": "Equipo y asistentes en el escenario durante la bienvenida" },
+    { "src": "/galeria/03-premios.webp", "alt": "Entrega de premios al cierre del evento" },
+    { "src": "/galeria/04-organizadoras.webp", "alt": "Organizadoras del GDG Caracas durante el DevFest" },
+    { "src": "/galeria/05-charla-unicalendar.webp", "alt": "Charla sobre UniCalendar en el auditorio" },
+    { "src": "/galeria/06-publico.webp", "alt": "Público durante las charlas en el auditorio" },
+    { "src": "/galeria/07-presentacion.webp", "alt": "Presentación en el escenario del auditorio" },
+    { "src": "/galeria/08-banner-unicalendar.webp", "alt": "Banner de UniCalendar en la entrada de la Escuela de Computación" },
+    { "src": "/galeria/09-entrada-ucv.webp", "alt": "Entrada de la Escuela de Computación de la UCV" }
+  ]
+}

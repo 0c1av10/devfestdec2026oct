@@ -9,12 +9,12 @@
     },
     {
       "start": "09:15",
-      "end": "17:00",
+      "end": "15:45",
       "label": "Charlas técnicas y workshops"
     },
     {
-      "start": "17:00",
-      "end": "17:15",
+      "start": "15:45",
+      "end": "16:00",
       "label": "Cierre y agradecimientos · Equipo GDG Caracas"
     }
   ],
@@ -122,22 +122,6 @@
       "topics": [
         "IA"
       ]
-    },
-    {
-      "id": "flutter-multiplataforma",
-      "order": 8,
-      "title": "Crea una aplicación multiplataforma con Flutter y un servidor",
-      "speakerIds": [
-        "paulo-riveiro"
-      ],
-      "format": "workshop",
-      "start": "15:45",
-      "durationMinutes": 75,
-      "topics": [
-        "Mobile",
-        "Backend"
-      ],
-      "credits": true
     }
   ]
 }

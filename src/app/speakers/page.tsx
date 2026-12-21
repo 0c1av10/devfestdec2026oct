@@ -49,19 +49,32 @@ export default async function SpeakersPage() {
                 <Pending>Biografía por confirmar</Pending>
               )}
               <ul className="grid gap-2 border-t-2 border-dashed border-ink/30 pt-3">
-                {sessionsBySpeaker(c, s.id).map((ses) => (
-                  <li key={ses.id}>
-                    <Link
-                      href="/agenda"
-                      className="text-link underline underline-offset-2"
-                    >
-                      {ses.title}
-                    </Link>
-                    <span className="ml-2 font-mono text-xs text-muted">
-                      {ses.format === "workshop" ? "Workshop" : "Charla"}
-                    </span>
-                  </li>
-                ))}
+                {sessionsBySpeaker(c, s.id).map((ses) => {
+                  const deck = c.presentations.items.find((p) => p.sessionId === ses.id);
+                  return (
+                    <li key={ses.id}>
+                      <Link
+                        href="/agenda"
+                        className="text-link underline underline-offset-2"
+                      >
+                        {ses.title}
+                      </Link>
+                      <span className="ml-2 font-mono text-xs text-muted">
+                        {ses.format === "workshop" ? "Workshop" : "Charla"}
+                      </span>
+                      {deck ? (
+                        <a
+                          href={deck.url}
+                          target="_blank"
+                          rel="noopener"
+                          className="ml-2 text-sm text-link underline underline-offset-2"
+                        >
+                          Ver presentación
+                        </a>
+                      ) : null}
+                    </li>
+                  );
+                })}
               </ul>
               {s.links.length ? (
                 <ul className="flex flex-wrap gap-3 text-sm">

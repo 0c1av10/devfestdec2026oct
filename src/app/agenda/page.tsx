@@ -28,7 +28,7 @@ export default async function AgendaPage() {
           </ol>
           <p className="mt-4 rounded-2xl bg-butter p-4 text-sm">{c.agenda.note}</p>
         </aside>
-        <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={c.event} venue={c.venue} />
+        <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={c.event} venue={c.venue} presentations={c.presentations.items} />
       </div>
       <section aria-labelledby="agenda-oficial" className="container-x mt-16">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -39,7 +39,7 @@ export default async function AgendaPage() {
         </div>
         <Image
           src="/agenda/agenda-devfest-caracas-2026.webp"
-          alt={`Agenda de ${c.event.name}, ${c.event.dateLabel}, de 9:00 a. m. a 5:15 p. m.: bienvenida, 8 charlas y workshops, y cierre.`}
+          alt={`Agenda de ${c.event.name}, ${c.event.dateLabel}, de 9:00 a. m. a 3:45 p. m.: bienvenida, 7 charlas y workshops, y cierre.`}
           width={2100}
           height={1190}
           sizes="(min-width: 1280px) 1200px, 100vw"
