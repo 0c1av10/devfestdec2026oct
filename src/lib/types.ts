@@ -129,8 +129,17 @@ export interface PendingPresentation {
   talk: string;
 }
 
+export interface ConferenceVideo {
+  id: string;
+  title: string;
+  channel: string;
+  url: string;
+  poster: string;
+}
+
 export interface Presentations {
   intro: string;
+  video?: ConferenceVideo;
   items: Presentation[];
   pending: PendingPresentation[];
 }

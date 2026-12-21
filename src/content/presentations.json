@@ -1,5 +1,12 @@
 {
   "intro": "Las diapositivas de cada charla y workshop, para leerlas o repasarlas cuando quieras.",
+  "video": {
+    "id": "wR-hyauJPww",
+    "title": "DevFest | GDG Caracas 2026",
+    "channel": "Google Developer Group Caracas",
+    "url": "https://www.youtube.com/watch?v=wR-hyauJPww",
+    "poster": "/video/conferencia-devfest-caracas-2026.jpg"
+  },
   "items": [
     {
       "id": "anthony-pena",
