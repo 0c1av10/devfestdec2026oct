@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NAV } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
-import registration from "@/content/event.json";
 
 export function Header() {
   const pathname = usePathname();
@@ -43,9 +42,9 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <a href={registration.registrationUrl} target="_blank" rel="noopener" className="btn btn-primary !min-h-10 !px-4 text-sm">
-            Regístrate
-          </a>
+          <Link href="/presentaciones#video-conferencia" className="btn btn-primary !min-h-10 !px-4 text-sm">
+            Ver video
+          </Link>
           <button
             type="button"
             className="inline-flex size-11 items-center justify-center rounded-full border-2 border-ink bg-white lg:hidden"

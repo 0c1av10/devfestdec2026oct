@@ -28,7 +28,7 @@ export default async function AgendaPage() {
           </ol>
           <p className="mt-4 rounded-2xl bg-butter p-4 text-sm">{c.agenda.note}</p>
         </aside>
-        <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={c.event} venue={c.venue} presentations={c.presentations.items} />
+        <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={c.event} presentations={c.presentations.items} />
       </div>
       <section aria-labelledby="agenda-oficial" className="container-x mt-16">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">

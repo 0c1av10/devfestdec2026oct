@@ -19,9 +19,9 @@ export function Footer() {
             <br />
             {event.timeLabel} · {event.price}
           </p>
-          <a href={event.registrationUrl} target="_blank" rel="noopener" className="btn btn-primary !min-h-11 text-sm">
-            Regístrate gratis
-          </a>
+          <Link href="/presentaciones#video-conferencia" className="btn btn-primary !min-h-11 text-sm">
+            Ver la conferencia
+          </Link>
         </div>
         <nav aria-label="Secciones">
           <h2 className="mb-3 font-medium">Secciones</h2>

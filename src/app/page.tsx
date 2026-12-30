@@ -2,9 +2,7 @@ import { GdgLogo } from "@/components/GdgLogo";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content";
-import { eventCalendarUrl } from "@/lib/calendar";
 import { Wordmark } from "@/components/Wordmark";
-import { Countdown } from "@/components/Countdown";
 import { AgendaExplorer } from "@/components/AgendaExplorer";
 import { SpeakerAvatar } from "@/components/SpeakerAvatar";
 import { SITE_URL } from "@/lib/site";
@@ -90,11 +88,11 @@ export default async function Home() {
               {event.tagline}
             </p>
             <div className="sc-up flex flex-wrap gap-3" style={{ ["--d" as string]: "0.16s" }}>
-              <a href={event.registrationUrl} target="_blank" rel="noopener" className="btn btn-primary">
-                Regístrate gratis
-              </a>
-              <Link href="/agenda" className="btn btn-ghost">
-                Ver agenda
+              <Link href="/presentaciones#video-conferencia" className="btn btn-primary">
+                Ver la conferencia
+              </Link>
+              <Link href="/presentaciones#ponencias" className="btn btn-ghost">
+                Ver presentaciones
               </Link>
             </div>
             <dl className="grid gap-5 sm:grid-cols-2">
@@ -119,10 +117,6 @@ export default async function Home() {
                 />
               </div>
             )}
-            <Countdown startsAt={event.startsAt} endsAt={event.endsAt} />
-            <a href={eventCalendarUrl(event, venue)} target="_blank" rel="noopener" className="inline-block text-link underline">
-              Añadir a Google Calendar
-            </a>
           </div>
         </div>
       </section>
@@ -158,7 +152,7 @@ export default async function Home() {
               Agenda completa
             </Link>
           </div>
-          <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={event} venue={venue} presentations={c.presentations.items} />
+          <AgendaExplorer agenda={c.agenda} speakers={c.speakers} event={event} presentations={c.presentations.items} />
         </div>
       </section>
 

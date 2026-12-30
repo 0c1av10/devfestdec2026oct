@@ -3,8 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { Agenda, EventInfo, Presentation, Speaker, Venue } from "@/lib/types";
-import { eventCalendarUrl, sessionCalendarUrl } from "@/lib/calendar";
+import type { Agenda, EventInfo, Presentation, Speaker } from "@/lib/types";
 import { addMinutes, formatDuration, formatTime } from "@/lib/time";
 import { Pending } from "./Pending";
 
@@ -25,12 +24,11 @@ interface Props {
   agenda: Agenda;
   speakers: Speaker[];
   event: EventInfo;
-  venue: Venue;
   presentations?: Presentation[];
   limit?: number;
 }
 
-export function AgendaExplorer({ agenda, speakers, event, venue, presentations, limit }: Props) {
+export function AgendaExplorer({ agenda, speakers, event, presentations, limit }: Props) {
   const topics = useMemo(() => Array.from(new Set(agenda.sessions.flatMap((s) => s.topics))).sort(), [agenda.sessions]);
   const [topic, setTopic] = useState<string | null>(null);
   const [format, setFormat] = useState<"charla" | "workshop" | null>(null);
@@ -40,7 +38,6 @@ export function AgendaExplorer({ agenda, speakers, event, venue, presentations, 
     .sort((a, b) => a.order - b.order)
     .slice(0, limit);
 
-  const wholeEvent = eventCalendarUrl(event, venue);
   const chip = (active: boolean) =>
     `min-h-10 rounded-full border-2 border-ink px-4 text-sm transition-colors ${active ? "bg-ink text-white" : "bg-white hover:bg-sky"}`;
 
@@ -79,7 +76,6 @@ export function AgendaExplorer({ agenda, speakers, event, venue, presentations, 
       <ol className="grid gap-4">
         {sessions.map((s) => {
           const people = s.speakerIds.map((id) => speakers.find((sp) => sp.id === id)).filter((x): x is Speaker => Boolean(x));
-          const cal = sessionCalendarUrl(s, people, event, venue);
           const deck = presentations?.find((p) => p.sessionId === s.id);
           return (
             <li key={s.id} className="reveal grid gap-4 rounded-[24px] border-2 border-ink bg-white p-5 sm:grid-cols-[9rem_1fr_auto] sm:items-center sm:p-6">
@@ -125,7 +121,7 @@ export function AgendaExplorer({ agenda, speakers, event, venue, presentations, 
                   })}
                 </ul>
                 <p className="mt-2 font-mono text-xs text-muted">{s.topics.join(" · ")}</p>
-                {deck ? (
+                {deck?.url ? (
                   <a
                     href={deck.url}
                     target="_blank"
@@ -137,15 +133,17 @@ export function AgendaExplorer({ agenda, speakers, event, venue, presentations, 
                   </a>
                 ) : null}
               </div>
-              <a
-                href={cal ?? wholeEvent}
-                target="_blank"
-                rel="noopener"
-                className="btn btn-ghost !min-h-11 text-sm"
-                aria-label={cal ? `Añadir “${s.title}” a Google Calendar` : "Añadir DevFest Caracas 2026 (día completo) a Google Calendar"}
-              >
-                {cal ? "Añadir a Google Calendar" : "Añadir el evento a Calendar"}
-              </a>
+              {deck ? (
+                <a
+                  href={deck.videoUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="btn btn-ghost !min-h-11 text-sm"
+                  aria-label={"Ver en video: " + s.title}
+                >
+                  Ver video · {deck.videoTime}
+                </a>
+              ) : null}
             </li>
           );
         })}

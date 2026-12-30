@@ -64,12 +64,12 @@ export default async function SpeakersPage() {
                       </span>
                       {deck ? (
                         <a
-                          href={deck.url}
+                          href={deck.url ?? deck.videoUrl}
                           target="_blank"
                           rel="noopener"
                           className="ml-2 text-sm text-link underline underline-offset-2"
                         >
-                          Ver presentación
+                          {deck.url ? "Ver presentación" : "Ver charla"}
                         </a>
                       ) : null}
                     </li>

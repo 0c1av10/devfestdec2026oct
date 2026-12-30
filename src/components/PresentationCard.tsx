@@ -13,7 +13,7 @@ export function PresentationCard({ p }: { p: Presentation }) {
   return (
     <li className="group flex flex-col rounded-[28px] border-2 border-ink bg-white p-3">
       <a
-        href={p.url}
+        href={p.url ?? p.videoUrl}
         target="_blank"
         rel="noopener"
         tabIndex={-1}
@@ -25,7 +25,7 @@ export function PresentationCard({ p }: { p: Presentation }) {
           alt=""
           fill
           sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className={p.format === "Video" ? "object-contain" : "object-cover transition-transform duration-500 group-hover:scale-[1.03]"}
         />
         <span className="absolute right-2.5 top-2.5 rounded-full border-2 border-ink bg-white px-2.5 py-0.5 font-mono text-[0.7rem] uppercase tracking-wide">
           {p.format}
@@ -36,25 +36,23 @@ export function PresentationCard({ p }: { p: Presentation }) {
         <p className="text-muted">{p.role}</p>
         <p className="mt-1 font-medium leading-snug">{p.talk}</p>
         <div className="mt-auto flex w-full flex-col gap-2 pt-2">
-          <a href={p.url} target="_blank" rel="noopener" className="btn btn-ghost w-full !min-h-11 text-sm">
-            Ver presentación <Arrow />
-          </a>
-          {p.videoUrl ? (
-            <a
-              href={p.videoUrl}
-              target="_blank"
-              rel="noopener"
-              aria-label={`Ver la charla de ${p.name} en el video, desde el minuto ${p.videoTime}`}
-              className="btn btn-ghost w-full !min-h-11 text-sm"
-            >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M8 5v14l11-7z" />
-              </svg>
-              Ver su charla · {p.videoTime}
+          {p.url ? (
+            <a href={p.url} target="_blank" rel="noopener" className="btn btn-ghost w-full !min-h-11 text-sm">
+              Ver presentación <Arrow />
             </a>
-          ) : (
-            <span aria-hidden="true" className="h-11" />
-          )}
+          ) : null}
+          <a
+            href={p.videoUrl}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Ver la charla de ${p.name} en el video, desde el minuto ${p.videoTime}`}
+            className="btn btn-ghost w-full !min-h-11 text-sm"
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Ver su charla · {p.videoTime}
+          </a>
         </div>
       </div>
     </li>
