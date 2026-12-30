@@ -8,7 +8,7 @@ import { VideoEmbed } from "@/components/VideoEmbed";
 export const metadata: Metadata = pageMetadata(
   "/presentaciones",
   "Presentaciones",
-  "Las diapositivas de las charlas y workshops de DevFest Caracas 2026, para leerlas cuando quieras.",
+  "Videos y diapositivas de las charlas y workshops de DevFest Caracas 2026.",
 );
 
 export default async function PresentacionesPage() {
@@ -22,7 +22,7 @@ export default async function PresentacionesPage() {
         {video ? (
           <section aria-labelledby="video-conferencia" className="mb-16">
             <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-              <h2 id="video-conferencia" className="text-3xl font-medium tracking-tight sm:text-4xl">
+              <h2 id="video-conferencia" className="scroll-mt-20 text-3xl font-medium tracking-tight sm:text-4xl">
                 El video de la conferencia
               </h2>
               <span className="pill font-mono text-xs uppercase tracking-wide">{video.channel}</span>
@@ -35,7 +35,7 @@ export default async function PresentacionesPage() {
             {presentations.items.length} disponibles
           </span>
         </p>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul id="ponencias" className="scroll-mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {presentations.items.map((p) => (
             <PresentationCard key={p.id} p={p} />
           ))}
@@ -44,7 +44,7 @@ export default async function PresentacionesPage() {
           ))}
         </ul>
         <p className="mt-8 font-mono text-xs text-muted">
-          Cada presentación se abre en una pestaña nueva, en modo lectura.
+          Los videos y las diapositivas se abren en una pestaña nueva.
         </p>
       </div>
     </>

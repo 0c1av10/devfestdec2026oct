@@ -110,7 +110,7 @@ export interface FaqItem {
   a: string;
 }
 
-export type PresentationFormat = "PDF" | "Slides" | "Web";
+export type PresentationFormat = "PDF" | "Slides" | "Web" | "Video";
 
 export interface Presentation {
   id: string;
@@ -120,11 +120,11 @@ export interface Presentation {
   talk: string;
   format: PresentationFormat;
   cover: string;
-  url: string;
+  url?: string;
   /** Enlace al minuto exacto de la charla dentro del video del evento. */
-  videoUrl?: string;
+  videoUrl: string;
   /** Minuto visible en la tarjeta, por ejemplo "58:18". */
-  videoTime?: string;
+  videoTime: string;
 }
 
 export interface PendingPresentation {

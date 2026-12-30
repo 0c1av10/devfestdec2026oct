@@ -1,5 +1,5 @@
 {
-  "intro": "Las diapositivas de cada charla y workshop, para leerlas o repasarlas cuando quieras.",
+  "intro": "Revive las ocho ponencias del DevFest Caracas. Las charlas de Gemma 4 y TPUs se grabaron en la sesión virtual del 21 de diciembre.",
   "video": {
     "id": "wR-hyauJPww",
     "title": "DevFest | GDG Caracas 2026",
@@ -28,7 +28,9 @@
       "talk": "Workshop: lanza tu videojuego basado en la web con IA",
       "format": "PDF",
       "cover": "/presentaciones/gabriel-rengifo.webp",
-      "url": "https://drive.google.com/file/d/18I4cRtSbAEjv7AdicyauJxfBqi5peBY6/view"
+      "url": "https://drive.google.com/file/d/18I4cRtSbAEjv7AdicyauJxfBqi5peBY6/view",
+      "videoTime": "1:55:10",
+      "videoUrl": "https://youtu.be/wR-hyauJPww?t=6910"
     },
     {
       "id": "kevin-bravo",
@@ -77,18 +79,29 @@
       "url": "/presentaciones/andre-izarra.html",
       "videoTime": "5:47:38",
       "videoUrl": "https://youtu.be/wR-hyauJPww?t=20858"
-    }
-  ],
-  "pending": [
-    {
-      "name": "David Jaimes",
-      "role": "Campus Expert · GitHub Education",
-      "talk": "Domina Gemma 4: guía práctica para desarrolladores"
     },
     {
+      "id": "david-jaimes",
+      "sessionId": "gemma-4",
+      "name": "David Jaimes",
+      "role": "Campus Expert · GitHub Education",
+      "talk": "Domina Gemma 4: guía práctica para desarrolladores",
+      "format": "Video",
+      "cover": "/speakers/david-jaimes.webp",
+      "videoTime": "04:34",
+      "videoUrl": "https://youtu.be/tN0-i6odCas?t=274"
+    },
+    {
+      "id": "yaskelly-yedra",
+      "sessionId": "tpus",
       "name": "Yaskelly Yedra",
       "role": "GDG Caracas Organizer · AIT Smart Solutions CA",
-      "talk": "Computación acelerada para IA: introducción a las TPUs"
+      "talk": "Computación acelerada para IA: introducción a las TPUs",
+      "format": "Video",
+      "cover": "/speakers/yaskelly-yedra.webp",
+      "videoTime": "53:54",
+      "videoUrl": "https://youtu.be/tN0-i6odCas?t=3234"
     }
-  ]
+  ],
+  "pending": []
 }
